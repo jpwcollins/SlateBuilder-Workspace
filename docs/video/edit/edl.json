@@ -1,5 +1,5 @@
 {
-  "total": 296.3,
+  "total": 296.31,
   "items": [
     {
       "kind": "card",
@@ -155,7 +155,7 @@
       "kind": "video",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s09-notes/s09-notes.mp4",
       "take": "s09-notes",
-      "src_in": 20.8,
+      "src_in": 20.79,
       "src_out": 32.22,
       "start": 253.68,
       "framed": false
@@ -164,7 +164,7 @@
       "kind": "card",
       "text": "Next month",
       "sub": null,
-      "start": 265.1,
+      "start": 265.11,
       "duration": 2.4
     },
     {
@@ -173,7 +173,7 @@
       "take": "s09-notes",
       "src_in": 32.22,
       "src_out": 44.7,
-      "start": 267.5,
+      "start": 267.51,
       "framed": false
     },
     {
@@ -182,14 +182,14 @@
       "take": "s10-close",
       "src_in": 0,
       "src_out": 7.6,
-      "start": 279.98,
+      "start": 279.99,
       "framed": true
     },
     {
       "kind": "card",
       "text": "SlateBuilder for Offices",
       "sub": "slatebuilder.ca",
-      "start": 287.58,
+      "start": 287.59,
       "duration": 8.72
     }
   ],
@@ -223,9 +223,9 @@
     "S09a": 231.15,
     "S09b": 242.06,
     "S09c": 253.98,
-    "S09e": 267.7,
-    "S10a": 280.75,
-    "S10b": 288.18
+    "S09e": 267.71,
+    "S10a": 280.76,
+    "S10b": 288.19
   },
   "zooms": [
     {
@@ -413,70 +413,70 @@
     {
       "take": "s09-notes",
       "label": "weak passphrase",
-      "time": 254.55,
+      "time": 254.56,
       "x": 0.367,
       "y": 0.39
     },
     {
       "take": "s09-notes",
       "label": "strong passphrase",
-      "time": 257.87,
+      "time": 257.89,
       "x": 0.367,
       "y": 0.39
     },
     {
       "take": "s09-notes",
       "label": "confirm passphrase",
-      "time": 261.11,
+      "time": 261.14,
       "x": 0.367,
       "y": 0.518
     },
     {
       "take": "s09-notes",
       "label": "Who is saving",
-      "time": 263.06,
+      "time": 263.07,
       "x": 0.367,
       "y": 0.584
     },
     {
       "take": "s09-notes",
       "label": "Create notes file",
-      "time": 264.11,
+      "time": 264.12,
       "x": 0.23,
       "y": 0.631
     },
     {
       "take": "s09-notes",
       "label": "Clear screen",
-      "time": 269.23,
+      "time": 269.24,
       "x": 0.797,
       "y": 0.023
     },
     {
       "take": "s09-notes",
       "label": "load week 2",
-      "time": 271.13,
+      "time": 271.16,
       "x": 0.469,
       "y": 0.233
     },
     {
       "take": "s09-notes",
       "label": "passphrase",
-      "time": 273.36,
+      "time": 273.37,
       "x": 0.276,
       "y": 0.353
     },
     {
       "take": "s09-notes",
       "label": "Unlock and load notes",
-      "time": 275.3,
+      "time": 275.31,
       "x": 0.413,
       "y": 0.352
     },
     {
       "take": "s10-close",
       "label": "Clear screen",
-      "time": 281.95,
+      "time": 281.96,
       "x": 0.797,
       "y": 0.023
     }
