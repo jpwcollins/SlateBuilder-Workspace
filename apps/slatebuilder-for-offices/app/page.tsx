@@ -2017,7 +2017,7 @@ export default function Home() {
         pendingAnnotationsRef.current = merged.annotations;
         const n = Object.keys(merged.annotations).length;
         setNotesStatus(
-          `Notes for ${n} patient${n === 1 ? "" : "s"} are ready (revision ${incomingRevision}${decoded.savedBy ? `, saved by ${decoded.savedBy}` : ""}). Upload this week's waitlist and they will be applied to everyone still on it.`,
+          `Notes for ${n} patient${n === 1 ? "" : "s"} are ready (revision ${incomingRevision}${decoded.savedBy ? `, saved by ${decoded.savedBy}` : ""}). Upload the new waitlist and they will be applied to everyone still on it.`,
         );
       } else {
         const applied = applyAnnotations(cases, merged.annotations);
