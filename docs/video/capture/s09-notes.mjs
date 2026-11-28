@@ -105,7 +105,7 @@ await runTake("s09-notes", async (take) => {
     await take.pointAt(saving);
   }, { tail: 1.2 });
 
-  // S09d, the "One week later" card, sits between these in the edit.
+  // S09d, the "Next month" card, sits between these in the edit.
   await take.beat("S09e", async () => {
     await take.click(page.getByRole("button", { name: "Clear screen" }), { label: "Clear screen" });
     await take.sleep(800);

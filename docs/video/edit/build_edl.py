@@ -103,7 +103,7 @@ vo["S09b"] = round(t + 0.35, 3)
 still(VIDEO / "out" / "stills" / "s09b-save-dialog.png", 0.35 + vo_len("S09b") + 0.5, "Save dialog")
 off = footage("s09-notes", cut + 0.3, cut + 2.3)  # "Linked to …" for a moment
 off = footage("s09-notes", bt["S09c"] - 0.3, bt["S09e"] - 0.2); beats_events("s09-notes", off, bt["S09c"] - 0.3, bt["S09e"] - 0.2)
-card("One week later", 2.4)
+card("Next month", 2.4)
 off = footage("s09-notes", bt["S09e"] - 0.2, end_of("s09-notes")); beats_events("s09-notes", off, bt["S09e"] - 0.2, 1e9)
 # 10 Close, then the end card
 d = take("s10-close"); off = footage("s10-close", 0, end_of("s10-close"), framed=True); beats_events("s10-close", off, 0, 1e9)

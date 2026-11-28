@@ -113,7 +113,8 @@ by_text = {c["textSettings"]["text"]: c for c in text_clips}
 title_style = by_text["SlateBuilder for Offices"]
 sub_style = by_text["Suggested OR slates and a priority waitlist, in your browser"]
 caption_style = next(c for c in text_clips if c["textSettings"]["position"][1] > 0.9)
-interstitial_style = by_text["One week later"]
+# The interstitial card between the two weeks (its text has changed over time).
+interstitial_style = next(c for c in text_clips if c["textSettings"]["text"] in ("One week later", "Next month"))
 track_of = {c["id"]: i for i, t in enumerate(proj["textTracks"]) for c in t["clips"]}
 
 def text_clip(style, text, start, dur):
@@ -193,7 +194,12 @@ for z in proj["effectsClips"]:
     c = copy.deepcopy(z)
     c["id"] = new_id()
     c["startTime"] = round(max(0, start), 3)
-    if c.get("zoomScale", 1) > 1.2:
+    on_still = any(
+        it["kind"] == "image" and it["start"] - 0.1 <= start < it["start"] + it["duration"]
+        for it in edl["items"]
+    )
+    if c.get("zoomScale", 1) > 1.2 and not on_still:
+        # Stills have no pointer; their zooms keep the aim set in the edit.
         p = pointer_near(start - 0.5, start + min(dur, 3.0))
         if p:
             c["zoomPanX"], c["zoomPanY"] = clamp(p[0] / W), clamp(p[1] / H)

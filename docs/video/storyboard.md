@@ -9,9 +9,10 @@
   SURG_DESC from the hospital's procedure list, BOOK_FORM_RECEIVED_DTM, REQUEST_QUEUE,
   DIAGNOSIS code, TIME_WAITING, TARGET_TIME, TARGET_PERCENT):
   `docs/video/data/week-1-waitlist.csv` (40 patients, 8 over target) and
-  `week-2-waitlist.csv` (the same list a week later: everyone one week older, Claire Dubois
+  `week-2-waitlist.csv` (the same list a month later: everyone four weeks older, Claire Dubois
   removed after her surgery, one new urgent referral, Ava Robinson)
-- **Voice:** ElevenLabs, your cloned voice. One audio file per shot, named by shot ID
+- **Voice:** ElevenLabs, your cloned voice ("Jonathan"; an earlier cut used the library voice
+  "Catherine" by mistake). One audio file per shot, named by shot ID
   (`S03a.mp3`), so each take can be timed to its line.
 - **Edit:** Matte. 16:9, 1920×1080 export. Frameless screen layout on a soft background, with
   a MacBook Pro frame for the opening and closing shots only.
@@ -45,9 +46,9 @@ Timings are targets. The final cut follows the voiceover.
 | S01a | The week-1 waitlist as a plain spreadsheet: 40 rows, columns PAT_NAME1 to TIME_WAITING. Slow scroll down. | PW (a spreadsheet-style page rendered from the CSV) | Slow push-in on the TARGET_TIME and TIME_WAITING columns |
 | S01b | Hold on a few rows where TIME_WAITING is well past TARGET_TIME (Hannah Liu, 26w target, 38 weeks waiting). | PW | Tighter on those rows |
 
-> **VO S01a:** Every week, the hospital sends your office its surgical waitlist. Forty patients, each with a target time, and some of them already past it.
+> **VO S01a:** Every month, the hospital sends your office its surgical waitlist. Every patient, each with a provincial benchmark time, and some of them already past it.
 >
-> **VO S01b:** And every week, someone has to decide who goes on the next OR slate — and be able to explain why.
+> **VO S01b:** And each time, someone has to decide who goes on the next OR slate — and why. It's a lot of work.
 
 ## 2 · What SlateBuilder is · 0:20–0:38
 
@@ -56,9 +57,9 @@ Timings are targets. The final cut follows the voiceover.
 | S02a | Card: "SlateBuilder for Offices". | Card | — |
 | S02b | The empty Setup tab in a MacBook frame. Pointer rests on "On this device only" in the top bar. | PW, framed in Matte | Device eases in, then camera settles on the top bar |
 
-> **VO S02a:** SlateBuilder turns that list into suggested slates and a priority waitlist, in a few minutes.
+> **VO S02a:** SlateBuilder turns your waitlist into suggested slates, in just a few clicks.
 >
-> **VO S02b:** It runs entirely in your web browser. There's no account and no server: the waitlist never leaves this computer. Use Google Chrome or Microsoft Edge.
+> **VO S02b:** It runs entirely in your web browser. There's no account and no server: the waitlist never leaves this computer. Please be sure to use Google Chrome or Microsoft Edge.
 
 ## 3 · Load the waitlist · 0:38–1:02
 
@@ -68,11 +69,11 @@ Timings are targets. The final cut follows the voiceover.
 | S03b | The summary appears right under the upload: "✓ 40 patients loaded", then Cases 40 · Overdue 8 · Urgent 11 · Workload 51.5h. | PW | Zoom on the four numbers |
 | S03c | Click "Show breakdown ▸": the Waitlist overview histogram opens. | PW | Zoom on the histogram |
 
-> **VO S03a:** Start on the Setup tab. In step one, choose the file the hospital sent — Excel or CSV.
+> **VO S03a:** Start on the Setup tab. In step one, choose the most recent waitlist file the hospital sent.
 >
-> **VO S03b:** The snapshot tells you where you stand: forty patients, eight of them already past their target.
+> **VO S03b:** The snapshot tells you where you stand: in this example forty patients, eight of them already past their target.
 >
-> **VO S03c:** And the overview shows where the pressure is building, class by class.
+> **VO S03c:** And the overview shows where the pressure is building, categorized by benchmark.
 
 ## 4 · OR dates · 1:02–1:20
 
@@ -83,7 +84,7 @@ Timings are targets. The final cut follows the voiceover.
 
 > **VO S04a:** Step three sets your OR dates. Choose up to three, and check them against your actual OR days.
 >
-> **VO S04b:** Case lengths start from six defaults by procedure type, and you can adjust any single case later. Each case is followed by a thirty-minute turnaround, and a slate holds seven cases at most.
+> **VO S04b:** Case lengths start from six defaults by procedure type, and you can adjust any single case later. At BC Women's, each case is followed by a thirty-minute turnaround, and a slate holds up to seven cases.
 
 *(Step 2, restoring notes, is skipped here and covered in section 9.)*
 
@@ -99,7 +100,7 @@ Timings are targets. The final cut follows the voiceover.
 | S05f | Click "Lock slate" on Slate 1. | PW | Zoom on the button and the locked state |
 | S05g | Click "Optimize Utilization". Both unlocked slates are already full, so nothing is reshuffled; the message (shown as a caption) says so and names the overdue patient still waiting. | PW | Pull back to show the slates, then zoom on the summary |
 
-> **VO S05a:** The Suggested slates tab is where the work happens. Patients who are past their target go on first, most overdue first, so the longest waits are never bumped.
+> **VO S05a:** The Suggested slates tab is where the magic happens. Patients who are past their target go on first, most overdue first, so the longest waits aren't overlooked.
 >
 > **VO S05b:** The rest of the time is filled to complete as many cases as possible. The bar shows how full each day is, turnarounds included.
 >
@@ -141,7 +142,7 @@ Timings are targets. The final cut follows the voiceover.
 
 > **VO S07a:** The Priority waitlist ranks every patient, with who's already slated and who's still waiting.
 >
-> **VO S07b:** By default, urgency comes first, then time waited. You can rank by wait time alone.
+> **VO S07b:** By default, urgency comes first, then time waited. You can also rank by wait time alone.
 >
 > **VO S07c:** If a patient no longer needs surgery, remove them here. SlateBuilder drafts the email to the booking office for you. The row stays visible, so the removal is on the record — and it can be undone.
 >
@@ -156,7 +157,7 @@ Timings are targets. The final cut follows the voiceover.
 
 > **VO S08a:** When the slates are ready, export them.
 >
-> **VO S08b:** Each slate prints on one page, with case codes instead of names, the booking-order marks, and room for notes. A separate name key is there when you need it — keep it confidential.
+> **VO S08b:** Each slate prints on one page, with the option to use case codes instead of names, the booking-order remarks, and room for notes. A separate name key can be generated — keep it confidential.
 
 ## 9 · Save and restore your notes · 3:42–4:20
 
@@ -165,18 +166,18 @@ Timings are targets. The final cut follows the voiceover.
 | S09a | Setup tab, step 2 "Notes file": click "Start a new notes file". | PW-stub | Zoom on step 2 |
 | S09b | The macOS Save dialog (still: `s09b-save-dialog.png`), in a folder named "Office – confidential", with Chrome's line "Warning: this site can see edits you make" at the top. Back in the app, step 2 reads "New notes file: slatebuilder-notes-….sbnotes". | Still, then PW-stub | — |
 | S09c | Type `Summer2026!!` as the passphrase: the strength bar goes red ("Too easy to guess"). Replace it with `harbour-velvet-spoon-orbit`: the bar goes green. Confirm, "MOA" in "Who is saving", then "Create notes file". The card reads "✓ Saving to slatebuilder-notes-….sbnotes". | PW-stub | Zoom on the passphrase field and strength bar, then the status |
-| S09d | Card: "One week later". | Card | — |
+| S09d | Card: "Next month". | Card | — |
 | S09e | Click "Clear screen". Load `week-2-waitlist.csv`. Step 2 now only asks for the passphrase: enter it and click "Unlock and load notes". The message reports how many patients on this week's list now carry notes. | PW-stub | Zoom on the status message |
 
 > **VO S09a:** Your notes are worth keeping from week to week: unavailable dates, case lengths, flags, reasons. The first time, start a new notes file on this computer.
 >
-> **VO S09b:** Pick a folder that doesn't sync to a personal cloud. Chrome will mention that SlateBuilder can edit this file — that's how it saves your notes for you.
+> **VO S09b:** Pick a network folder that doesn't sync to a personal cloud service. Chrome will mention that SlateBuilder can edit this file — that's how it saves your notes for you.
 >
 > **VO S09c:** Lock it with a passphrase — four or five random words joined by hyphens works best. From then on, your notes save themselves.
 >
 > **VO S09d:** *(no voiceover — music only)*
 >
-> **VO S09e:** Next week, load the new list and unlock your notes file with its passphrase. Each note finds its patient again, and anyone no longer on the list is left behind.
+> **VO S09e:** Next month, load the new list and unlock your notes file with its passphrase. Each note finds its patient again, and anyone no longer on the list is left behind.
 
 ## 10 · Close · 4:20–4:35
 

@@ -1,5 +1,5 @@
 {
-  "total": 297.43,
+  "total": 296.02,
   "items": [
     {
       "kind": "card",
@@ -13,7 +13,7 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s01-cold-open/s01-cold-open.mp4",
       "take": "s01-cold-open",
       "src_in": 0,
-      "src_out": 18.43,
+      "src_out": 18.66,
       "start": 5.0,
       "framed": false
     },
@@ -21,16 +21,16 @@
       "kind": "card",
       "text": "SlateBuilder for Offices",
       "sub": "Suggested OR slates and a priority waitlist, in your browser",
-      "start": 23.43,
-      "duration": 7.48
+      "start": 23.66,
+      "duration": 6.44
     },
     {
       "kind": "video",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s02-intro/s02-intro.mp4",
       "take": "s02-intro",
       "src_in": 0,
-      "src_out": 11.99,
-      "start": 30.91,
+      "src_out": 12.4,
+      "start": 30.1,
       "framed": true
     },
     {
@@ -39,13 +39,13 @@
       "take": "s03-load",
       "src_in": 0,
       "src_out": 3.67,
-      "start": 42.9,
+      "start": 42.5,
       "framed": false
     },
     {
       "kind": "image",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/stills/s03a-open-dialog.png",
-      "start": 46.57,
+      "start": 46.17,
       "duration": 2.6,
       "label": "Open dialog"
     },
@@ -54,8 +54,8 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s03-load/s03-load.mp4",
       "take": "s03-load",
       "src_in": 3.67,
-      "src_out": 20.7,
-      "start": 49.17,
+      "src_out": 21.03,
+      "start": 48.77,
       "framed": false
     },
     {
@@ -63,8 +63,8 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s04-rules/s04-rules.mp4",
       "take": "s04-rules",
       "src_in": 0,
-      "src_out": 21.16,
-      "start": 66.2,
+      "src_out": 22.26,
+      "start": 66.13,
       "framed": false
     },
     {
@@ -72,8 +72,8 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s05-slates/s05-slates.mp4",
       "take": "s05-slates",
       "src_in": 0,
-      "src_out": 59.07,
-      "start": 87.36,
+      "src_out": 57.54,
+      "start": 88.39,
       "framed": false
     },
     {
@@ -81,8 +81,8 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s06-booking-order/s06-booking-order.mp4",
       "take": "s06-booking-order",
       "src_in": 0,
-      "src_out": 28.68,
-      "start": 146.43,
+      "src_out": 28.04,
+      "start": 145.93,
       "framed": false
     },
     {
@@ -90,14 +90,14 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s07-waitlist/s07-waitlist.mp4",
       "take": "s07-waitlist",
       "src_in": 0,
-      "src_out": 16.91,
-      "start": 175.11,
+      "src_out": 17.04,
+      "start": 173.97,
       "framed": false
     },
     {
       "kind": "image",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/stills/s07c-removal-email.png",
-      "start": 192.02,
+      "start": 191.01,
       "duration": 3.6,
       "label": "Removal email"
     },
@@ -105,9 +105,9 @@
       "kind": "video",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s07-waitlist/s07-waitlist.mp4",
       "take": "s07-waitlist",
-      "src_in": 16.91,
-      "src_out": 35.12,
-      "start": 195.62,
+      "src_in": 17.04,
+      "src_out": 34.31,
+      "start": 194.61,
       "framed": false
     },
     {
@@ -115,15 +115,15 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s08-export/s08-export.mp4",
       "take": "s08-export",
       "src_in": 0,
-      "src_out": 5.37,
-      "start": 213.83,
+      "src_out": 5.28,
+      "start": 211.88,
       "framed": false
     },
     {
       "kind": "image",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s08-export/slates-page-1.png",
-      "start": 219.2,
-      "duration": 12.36,
+      "start": 217.16,
+      "duration": 13.16,
       "label": "Slate PDF"
     },
     {
@@ -131,49 +131,49 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s09-notes/s09-notes.mp4",
       "take": "s09-notes",
       "src_in": 0,
-      "src_out": 11.42,
-      "start": 231.56,
+      "src_out": 11.09,
+      "start": 230.32,
       "framed": false
     },
     {
       "kind": "image",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/stills/s09b-save-dialog.png",
-      "start": 242.98,
-      "duration": 9.25,
+      "start": 241.41,
+      "duration": 9.97,
       "label": "Save dialog"
     },
     {
       "kind": "video",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s09-notes/s09-notes.mp4",
       "take": "s09-notes",
-      "src_in": 11.72,
-      "src_out": 13.72,
-      "start": 252.23,
+      "src_in": 11.39,
+      "src_out": 13.39,
+      "start": 251.38,
       "framed": false
     },
     {
       "kind": "video",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s09-notes/s09-notes.mp4",
       "take": "s09-notes",
-      "src_in": 20.15,
-      "src_out": 31.63,
-      "start": 254.23,
+      "src_in": 20.54,
+      "src_out": 31.98,
+      "start": 253.38,
       "framed": false
     },
     {
       "kind": "card",
-      "text": "One week later",
+      "text": "Next month",
       "sub": null,
-      "start": 265.71,
+      "start": 264.82,
       "duration": 2.4
     },
     {
       "kind": "video",
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s09-notes/s09-notes.mp4",
       "take": "s09-notes",
-      "src_in": 31.63,
-      "src_out": 44.44,
-      "start": 268.11,
+      "src_in": 31.98,
+      "src_out": 44.47,
+      "start": 267.22,
       "framed": false
     },
     {
@@ -181,318 +181,318 @@
       "file": "/Users/jonathan/Developer/SlateBuilder-Workspace/docs/video/out/s10-close/s10-close.mp4",
       "take": "s10-close",
       "src_in": 0,
-      "src_out": 7.63,
-      "start": 280.92,
+      "src_out": 7.59,
+      "start": 279.71,
       "framed": true
     },
     {
       "kind": "card",
       "text": "SlateBuilder for Offices",
       "sub": "slatebuilder.ca",
-      "start": 288.55,
-      "duration": 8.88
+      "start": 287.3,
+      "duration": 8.72
     }
   ],
   "vo": {
-    "S01a": 5.79,
-    "S01b": 15.27,
-    "S02a": 24.03,
-    "S02b": 31.7,
-    "S03a": 43.67,
-    "S03b": 53.76,
-    "S03c": 60.44,
-    "S04a": 67.0,
-    "S04b": 74.4,
-    "S05a": 88.14,
-    "S05b": 98.98,
-    "S05c": 107.34,
-    "S05d": 113.22,
-    "S05e": 122.14,
-    "S05f": 126.18,
-    "S05g": 131.83,
-    "S06a": 147.21,
-    "S06b": 153.65,
-    "S06c": 162.89,
-    "S06d": 169.16,
-    "S07a": 175.89,
-    "S07b": 182.17,
-    "S07c": 189.17,
-    "S07d": 206.02,
-    "S08a": 214.61,
-    "S08b": 219.7,
-    "S09a": 232.35,
-    "S09b": 243.33,
-    "S09c": 254.53,
-    "S09e": 268.31,
-    "S10a": 281.72,
-    "S10b": 289.15
+    "S01a": 5.78,
+    "S01b": 15.58,
+    "S02a": 24.26,
+    "S02b": 30.9,
+    "S03a": 43.28,
+    "S03b": 52.72,
+    "S03c": 60.28,
+    "S04a": 66.91,
+    "S04b": 74.39,
+    "S05a": 89.19,
+    "S05b": 100.03,
+    "S05c": 108.07,
+    "S05d": 113.87,
+    "S05e": 122.55,
+    "S05f": 126.56,
+    "S05g": 132.04,
+    "S06a": 146.73,
+    "S06b": 153.09,
+    "S06c": 161.93,
+    "S06d": 168.19,
+    "S07a": 174.75,
+    "S07b": 180.87,
+    "S07c": 188.2,
+    "S07d": 204.32,
+    "S08a": 212.65,
+    "S08b": 217.66,
+    "S09a": 231.09,
+    "S09b": 241.76,
+    "S09c": 253.68,
+    "S09e": 267.42,
+    "S10a": 280.48,
+    "S10b": 287.9
   },
   "zooms": [
     {
       "take": "s03-load",
       "label": "Choose File",
-      "time": 46.32,
+      "time": 45.92,
       "x": 0.469,
       "y": 0.233
     },
     {
       "take": "s03-load",
       "label": "Show breakdown",
-      "time": 61.02,
+      "time": 60.87,
       "x": 0.228,
       "y": 0.549
     },
     {
       "take": "s04-rules",
       "label": "Number of slates: 3",
-      "time": 68.68,
+      "time": 68.6,
       "x": 0.218,
-      "y": 0.628
+      "y": 0.606
     },
     {
       "take": "s04-rules",
       "label": "Default case lengths",
-      "time": 74.99,
+      "time": 74.96,
       "x": 0.5,
-      "y": 0.718
+      "y": 0.695
     },
     {
       "take": "s05-slates",
       "label": "Suggested slates tab",
-      "time": 89.24,
+      "time": 90.28,
       "x": 0.255,
       "y": 0.064
     },
     {
       "take": "s05-slates",
       "label": "Priya Natarajan duration",
-      "time": 107.91,
+      "time": 108.65,
       "x": 0.272,
       "y": 0.492
     },
     {
       "take": "s05-slates",
       "label": "Grace Whitfield controls",
-      "time": 113.94,
+      "time": 114.58,
       "x": 0.293,
       "y": 0.733
     },
     {
       "take": "s05-slates",
       "label": "Grace Whitfield unavailable",
-      "time": 114.79,
+      "time": 115.43,
       "x": 0.308,
       "y": 0.82
     },
     {
       "take": "s05-slates",
       "label": "Lock Slate 1",
-      "time": 127.73,
+      "time": 128.1,
       "x": 0.222,
       "y": 0.5
     },
     {
       "take": "s05-slates",
       "label": "Optimize Utilization",
-      "time": 133.76,
+      "time": 133.97,
       "x": 0.595,
       "y": 0.161
     },
     {
       "take": "s06-booking-order",
       "label": "Reason: Clinical urgency",
-      "time": 157.87,
+      "time": 157.22,
       "x": 0.448,
       "y": 0.489
     },
     {
       "take": "s06-booking-order",
       "label": "Done",
-      "time": 159.02,
+      "time": 158.37,
       "x": 0.622,
       "y": 0.577
     },
     {
       "take": "s06-booking-order",
       "label": "Leila Haddad controls",
-      "time": 163.47,
+      "time": 162.5,
       "x": 0.501,
       "y": 0.175
     },
     {
       "take": "s06-booking-order",
       "label": "hold back Leila Haddad",
-      "time": 164.32,
+      "time": 163.35,
       "x": 0.465,
       "y": 0.294
     },
     {
       "take": "s06-booking-order",
       "label": "Skip for now",
-      "time": 166.12,
+      "time": 165.14,
       "x": 0.61,
       "y": 0.577
     },
     {
       "take": "s06-booking-order",
       "label": "Reason: patient deferred",
-      "time": 169.8,
+      "time": 168.82,
       "x": 0.725,
       "y": 0.213
     },
     {
       "take": "s07-waitlist",
       "label": "Priority waitlist tab",
-      "time": 176.91,
+      "time": 175.79,
       "x": 0.337,
       "y": 0.064
     },
     {
       "take": "s07-waitlist",
       "label": "show slated patients too",
-      "time": 178.84,
+      "time": 177.72,
       "x": 0.762,
       "y": 0.458
     },
     {
       "take": "s07-waitlist",
       "label": "Wait time only",
-      "time": 182.96,
+      "time": 181.65,
       "x": 0.465,
       "y": 0.386
     },
     {
       "take": "s07-waitlist",
       "label": "Urgency first",
-      "time": 185.33,
+      "time": 184.02,
       "x": 0.277,
       "y": 0.386
     },
     {
       "take": "s07-waitlist",
       "label": "open Rachel Goldberg",
-      "time": 190.78,
+      "time": 189.79,
       "x": 0.5,
       "y": 0.5
     },
     {
       "take": "s07-waitlist",
       "label": "Remove from waitlist",
-      "time": 191.75,
+      "time": 190.74,
       "x": 0.245,
       "y": 0.612
     },
     {
       "take": "s07-waitlist",
       "label": "Restore to waitlist",
-      "time": 199.03,
+      "time": 198.0,
       "x": 0.235,
       "y": 0.579
     },
     {
       "take": "s07-waitlist",
       "label": "Long-waiters tab",
-      "time": 207.83,
+      "time": 206.13,
       "x": 0.413,
       "y": 0.064
     },
     {
       "take": "s08-export",
       "label": "Export all slates (PDF)",
-      "time": 215.42,
+      "time": 213.45,
       "x": 0.677,
       "y": 0.161
     },
     {
       "take": "s09-notes",
       "label": "Start a new notes file",
-      "time": 242.73,
+      "time": 241.16,
       "x": 0.329,
-      "y": 0.399
+      "y": 0.377
     },
     {
       "take": "s09-notes",
       "label": "weak passphrase",
-      "time": 255.11,
+      "time": 254.26,
       "x": 0.367,
-      "y": 0.436
+      "y": 0.414
     },
     {
       "take": "s09-notes",
       "label": "strong passphrase",
-      "time": 258.45,
+      "time": 257.59,
       "x": 0.367,
-      "y": 0.436
+      "y": 0.414
     },
     {
       "take": "s09-notes",
       "label": "confirm passphrase",
-      "time": 261.71,
+      "time": 260.84,
       "x": 0.367,
-      "y": 0.564
+      "y": 0.542
     },
     {
       "take": "s09-notes",
       "label": "Who is saving",
-      "time": 263.65,
+      "time": 262.79,
       "x": 0.367,
-      "y": 0.631
+      "y": 0.608
     },
     {
       "take": "s09-notes",
       "label": "Create notes file",
-      "time": 264.71,
+      "time": 263.84,
       "x": 0.23,
-      "y": 0.678
+      "y": 0.656
     },
     {
       "take": "s09-notes",
       "label": "Clear screen",
-      "time": 269.85,
+      "time": 268.96,
       "x": 0.797,
       "y": 0.023
     },
     {
       "take": "s09-notes",
       "label": "load week 2",
-      "time": 271.75,
+      "time": 270.87,
       "x": 0.469,
       "y": 0.233
     },
     {
       "take": "s09-notes",
       "label": "passphrase",
-      "time": 273.98,
+      "time": 273.11,
       "x": 0.276,
-      "y": 0.375
+      "y": 0.353
     },
     {
       "take": "s09-notes",
       "label": "Unlock and load notes",
-      "time": 275.91,
+      "time": 275.06,
       "x": 0.413,
-      "y": 0.374
+      "y": 0.352
     },
     {
       "take": "s10-close",
       "label": "Clear screen",
-      "time": 282.91,
+      "time": 281.68,
       "x": 0.797,
       "y": 0.023
     }
   ],
   "captions": [
     {
-      "time": 115.08,
-      "text": "Whitfield, Grace was taken off the 2026-12-18 slate (now before their unavailable-until date). No later slate had room, so they're back on the waitlist as not-yet-slated."
+      "time": 115.71,
+      "text": "Whitfield, Grace was taken off the 2026-12-19 slate (now before their unavailable-until date). No later slate had room, so they're back on the waitlist as not-yet-slated."
     },
     {
-      "time": 133.77,
+      "time": 133.97,
       "text": "All unlocked slates are already as full as they can be. 1 overdue patient is still waiting: Whitfield, Grace."
     },
     {
-      "time": 231.56,
-      "text": "Whitfield, Grace was taken off the 2026-12-18 slate (now before their unavailable-until date). No later slate had room, so they're back on the waitlist as not-yet-slated."
+      "time": 230.32,
+      "text": "Whitfield, Grace was taken off the 2026-12-19 slate (now before their unavailable-until date). No later slate had room, so they're back on the waitlist as not-yet-slated."
     }
   ]
 }
