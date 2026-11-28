@@ -184,7 +184,8 @@ export default function Guide() {
         <ul className="list-disc pl-5">
           <li>
             <span className="font-semibold">OR dates</span> — choose up to
-            three. They default to 3, 5 and 7 weeks from today, so check them
+            three. They default to 3, 5 and 7 weeks from today (the Monday after, if
+            that is a weekend), so check them
             against your actual OR dates. A standard day is 08:00–16:00 (480
             min); the 2nd and 4th Thursday of the month run 09:00–16:00 (420
             min).

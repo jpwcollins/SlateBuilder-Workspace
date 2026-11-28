@@ -106,6 +106,9 @@ import {
   findUnexplainedPutOffs,
   unexplainedPutOffNote,
   OrderReason,
+  isWeekendISO,
+  defaultSlateDates,
+  sentenceCase,
 } from "@slatebuilder/core";
 
 
@@ -892,14 +895,9 @@ export default function Home() {
   const [listDateISO, setListDateISO] = useState<string>(() =>
     toLocalDateOnly(new Date()),
   );
-  const [slateDates, setSlateDates] = useState<string[]>(() => {
-    const today = new Date();
-    return [21, 35, 49].map((offset) => {
-      const next = new Date(today);
-      next.setDate(today.getDate() + offset);
-      return toLocalDateOnly(next);
-    });
-  });
+  const [slateDates, setSlateDates] = useState<string[]>(() =>
+    defaultSlateDates(),
+  );
   const [orderedSlates, setOrderedSlates] = useState<ScoredCase[][]>([]);
   const [dragState, setDragState] = useState<DragState | null>(null);
   // UI-only drag feedback: which drop zone is currently hovered, and which
@@ -2132,14 +2130,7 @@ export default function Home() {
     clearCaseKeyedState();
     setPriorityMode("urgency_then_ttt");
     setSlateCount(2);
-    setSlateDates(() => {
-      const today = new Date();
-      return [21, 35, 49].map((offset) => {
-        const next = new Date(today);
-        next.setDate(today.getDate() + offset);
-        return toLocalDateOnly(next);
-      });
-    });
+    setSlateDates(defaultSlateDates());
     setLockedSlates({});
     setCollapsedSlates({});
     setNotesStatus(null);
@@ -3375,6 +3366,20 @@ export default function Home() {
   if (filledDates.some((d) => d < todayISO)) {
     planningWarnings.push("A slate date is in the past.");
   }
+  // The OR runs Monday to Friday.
+  const weekendSlates = activeDates
+    .map((d, i) => ({ d, n: i + 1 }))
+    .filter(({ d }) => d && isWeekendISO(d));
+  const weekendWarning =
+    weekendSlates.length > 0
+      ? `${weekendSlates
+          .map(
+            ({ d, n }) =>
+              `Slate ${n} (${new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { weekday: "long" })} ${d})`,
+          )
+          .join(", ")} ${weekendSlates.length === 1 ? "falls" : "fall"} on a weekend. The OR runs Monday to Friday: check the date${weekendSlates.length === 1 ? "" : "s"}.`
+      : "";
+  if (weekendWarning) planningWarnings.push(weekendWarning);
   if (officeSurgeons.length > 1) {
     planningWarnings.push(
       `Multiple surgeons detected (${officeSurgeons.join(
@@ -4440,8 +4445,9 @@ export default function Home() {
           <section className={`card p-6 ${hasWaitlist ? "" : "opacity-60"}`}>
             <StepHeading step={2} title="OR dates" />
             <p className="mt-1 text-sm text-sand-700">
-              Defaults to 3, 5, and 7 weeks from today — confirm these match
-              your actual OR dates before finalizing a slate.
+              Defaults to 3, 5, and 7 weeks from today, moved to the Monday if
+              that is a weekend — confirm these match your actual OR dates
+              before finalizing a slate.
             </p>
             <div className="mt-4 flex flex-wrap items-end gap-4">
               <label className="flex flex-col gap-1.5 text-xs font-semibold text-sand-700">
@@ -4482,6 +4488,14 @@ export default function Home() {
                 View suggested slates →
               </button>
             </div>
+            {weekendWarning && (
+              <p
+                role="alert"
+                className="mt-3 rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800"
+              >
+                {weekendWarning}
+              </p>
+            )}
             <p className="mt-3 text-xs text-sand-600">
               Standard day is 08:00-16:00. The 2nd and 4th Thursday run
               09:00-16:00.
@@ -5027,9 +5041,17 @@ export default function Home() {
                                         Priority {item.priorityScore.toFixed(2)}
                                       </span>
                                     </div>
-                                    <p className="font-semibold text-slateBlue-900">
+                                    {/* Who, then what is being done: the
+                                        name in capitals and the procedure in
+                                        sentence case so the two read apart. */}
+                                    <p className="font-semibold uppercase tracking-wide text-slateBlue-900">
                                       {item.displayLabel}
                                     </p>
+                                    {item.procedureName && (
+                                      <p className="text-sm font-semibold text-sand-900">
+                                        {sentenceCase(item.procedureName)}
+                                      </p>
+                                    )}
                                     <p className="text-[10px] uppercase tracking-wider text-sand-400">
                                       {item.caseId} · Surgeon {item.surgeonId}
                                     </p>
@@ -5099,11 +5121,6 @@ export default function Home() {
                                         {timeToTargetPhrase(item.timeToTargetDays)}
                                       </span>
                                     </p>
-                                    {item.procedureName && (
-                                      <p className="text-xs text-sand-600">
-                                        {item.procedureName}
-                                      </p>
-                                    )}
                                     {item.unavailableUntil && (
                                       <p className="text-xs text-sand-600">
                                         Unavailable until {item.unavailableUntil}

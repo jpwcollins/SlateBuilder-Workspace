@@ -1,3 +1,25 @@
+/**
+ * The starting slate dates: 3, 5 and 7 weeks from today. The OR runs Monday
+ * to Friday, so a date that lands on a weekend moves on to the Monday.
+ */
+export function defaultSlateDates(today: Date = new Date()): string[] {
+  return [21, 35, 49].map((offset) => {
+    const next = new Date(today);
+    next.setDate(today.getDate() + offset);
+    const day = next.getDay();
+    if (day === 6) next.setDate(next.getDate() + 2);
+    if (day === 0) next.setDate(next.getDate() + 1);
+    return toLocalDateOnly(next);
+  });
+}
+
+/** The OR runs Monday to Friday. True for a Saturday or Sunday "YYYY-MM-DD". */
+export function isWeekendISO(dateISO: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateISO)) return false;
+  const day = new Date(`${dateISO}T00:00:00`).getDay();
+  return day === 0 || day === 6;
+}
+
 export function getBlockMinutes(date: Date): number {
   const day = date.getDay(); // 0 Sun, 1 Mon, 4 Thu
   const isThursday = day === 4;

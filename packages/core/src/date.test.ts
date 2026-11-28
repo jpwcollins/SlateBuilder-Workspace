@@ -3,12 +3,42 @@ import {
   getBlockMinutes,
   isAvailableOnDate,
   isUnavailableBeyondLimit,
+  isWeekendISO,
+  defaultSlateDates,
   daysBetween,
   timeToTargetOn,
   timeToTargetPhrase,
   toLocalDateOnly,
   unavailableLimitISO,
 } from "./date";
+
+describe("defaultSlateDates", () => {
+  it("is 3, 5 and 7 weeks out on a weekday", () => {
+    // Wednesday 2026-11-25
+    expect(defaultSlateDates(new Date(2026, 10, 25))).toEqual(["2026-12-16", "2026-12-30", "2027-01-13"]);
+  });
+
+  it("moves Saturday and Sunday to the Monday", () => {
+    // Saturday 2026-11-28 -> Saturdays 3, 5, 7 weeks out
+    expect(defaultSlateDates(new Date(2026, 10, 28))).toEqual(["2026-12-21", "2027-01-04", "2027-01-18"]);
+    // Sunday 2026-11-29
+    expect(defaultSlateDates(new Date(2026, 10, 29))).toEqual(["2026-12-21", "2027-01-04", "2027-01-18"]);
+  });
+});
+
+describe("isWeekendISO", () => {
+  it("flags Saturday and Sunday only", () => {
+    expect(isWeekendISO("2026-12-19")).toBe(true); // Saturday
+    expect(isWeekendISO("2026-12-20")).toBe(true); // Sunday
+    expect(isWeekendISO("2026-12-21")).toBe(false); // Monday
+    expect(isWeekendISO("2026-12-18")).toBe(false); // Friday
+  });
+
+  it("ignores a blank or partial date", () => {
+    expect(isWeekendISO("")).toBe(false);
+    expect(isWeekendISO("2026-12")).toBe(false);
+  });
+});
 
 describe("getBlockMinutes", () => {
   it("uses 420 minutes on the 2nd Thursday of the month", () => {

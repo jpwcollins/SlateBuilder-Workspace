@@ -1,5 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { csvEscape, sanitizeCsvCell, serializeCsv } from "./format";
+import { csvEscape, sanitizeCsvCell, sentenceCase, serializeCsv } from "./format";
+
+describe("sentenceCase", () => {
+  it("lowercases every word after the first", () => {
+    expect(sentenceCase("Hysterectomy Total Laparoscopic")).toBe("Hysterectomy total laparoscopic");
+    expect(sentenceCase("Repair Cystocele and Rectocele")).toBe("Repair cystocele and rectocele");
+  });
+
+  it("keeps acronyms and mixed-case words", () => {
+    expect(sentenceCase("Insertion IUD")).toBe("Insertion IUD");
+    expect(sentenceCase("Hysterectomy vNOTES")).toBe("Hysterectomy vNOTES");
+  });
+
+  it("capitalises the first word and keeps punctuation", () => {
+    expect(sentenceCase("dilatation and Curettage - Retained POC")).toBe("Dilatation and curettage - retained POC");
+  });
+});
 
 describe("sanitizeCsvCell", () => {
   it("neutralizes leading formula triggers", () => {

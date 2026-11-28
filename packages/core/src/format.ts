@@ -13,6 +13,21 @@
 const FORMULA_TRIGGERS = ["=", "+", "-", "@", "\t", "\r"];
 const PLAIN_NEGATIVE_NUMBER = /^-\d+(\.\d+)?$/;
 
+/**
+ * "Hysterectomy Total Laparoscopic" -> "Hysterectomy total laparoscopic".
+ * Words that are not plain capitalised words keep their spelling: acronyms
+ * (IUD, TVT) and mixed case (vNOTES, McCall).
+ */
+export function sentenceCase(text: string): string {
+  let first = true;
+  return text.replace(/[A-Za-z][A-Za-z']*/g, (word) => {
+    const plain = /^[A-Z]?[a-z']*$/.test(word) && !(word.length > 1 && word === word.toUpperCase());
+    const out = !plain ? word : first ? word[0].toUpperCase() + word.slice(1) : word.toLowerCase();
+    first = false;
+    return out;
+  });
+}
+
 export function sanitizeCsvCell(value: string): string {
   if (PLAIN_NEGATIVE_NUMBER.test(value)) return value;
   if (value.length > 0 && FORMULA_TRIGGERS.includes(value[0])) {
