@@ -166,7 +166,7 @@ export default function Guide() {
           app remembers the file, so as soon as the waitlist loads the cursor is
           in the passphrase box:{" "}
           <span className="font-semibold">Unlock and load notes</span> brings
-          last week&apos;s notes onto this week&apos;s list, matched to whoever
+          the notes from last time onto the new list, matched to whoever
           is still on it. While you work, this part is a single line saying your
           notes are saving themselves. See{" "}
           <span className="font-semibold">Saving your work between weeks</span>{" "}
@@ -571,7 +571,7 @@ export default function Guide() {
           first time, or{" "}
           <span className="font-semibold">Open my notes file</span> if this
           office has saved notes before. From then on every save replaces that
-          one file instead of leaving a new copy in Downloads each week, which
+          one file instead of leaving a new copy in Downloads each time, which
           is what stops an office ending up with several notes files and loading
           the wrong one. Step 1 shows which file you are linked to.
         </p>

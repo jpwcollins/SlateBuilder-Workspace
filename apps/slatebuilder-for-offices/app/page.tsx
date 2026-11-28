@@ -4224,8 +4224,8 @@ export default function Home() {
                   <span className="font-semibold text-sand-900">
                     {notesHandle.name}
                   </span>{" "}
-                  — enter its passphrase to bring last week&apos;s notes onto
-                  this week&apos;s list.
+                  — enter its passphrase to bring the notes from last time onto
+                  the new list.
                 </p>
                 <div className="flex flex-wrap items-end gap-3">
                   {unlockField}
