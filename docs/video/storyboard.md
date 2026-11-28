@@ -169,7 +169,7 @@ Timings are targets. The final cut follows the voiceover.
 | S09d | Card: "Next month". | Card | — |
 | S09e | Click "Clear screen". Load `week-2-waitlist.csv`. The cursor goes straight to the passphrase: enter it and click "Unlock and load notes". The message reports how many patients on this week's list now carry notes. | PW-stub | Zoom on the status message |
 
-> **VO S09a:** Your notes are worth keeping from week to week: unavailable dates, case lengths, flags, reasons. The first time, start a new notes file on this computer.
+> **VO S09a:** Your notes are worth keeping between sessions: unavailable dates, case lengths, flags, reasons. The first time, start a new notes file on this computer.
 >
 > **VO S09b:** Pick a network folder that doesn't sync to a personal cloud service. Chrome will mention that SlateBuilder can edit this file — that's how it saves your notes for you.
 >

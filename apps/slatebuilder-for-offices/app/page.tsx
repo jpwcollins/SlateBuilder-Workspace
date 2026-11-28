@@ -4172,7 +4172,7 @@ export default function Home() {
               <div className="mt-4 flex flex-col gap-3">
                 <p className="text-sm text-sand-700">
                   {hasWaitlist
-                    ? "Your notes carry over from week to week — unavailable dates, case lengths, clinical flags, reasons. Has this office kept a notes file before?"
+                    ? "Your notes carry over between sessions — unavailable dates, case lengths, clinical flags, reasons. Has this office kept a notes file before?"
                     : "Load the waitlist above first: notes are matched to the patients on it."}
                 </p>
                 <div className="flex flex-wrap gap-3">
