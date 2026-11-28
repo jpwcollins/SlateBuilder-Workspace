@@ -120,11 +120,15 @@ export default function Guide() {
         <p className="rounded-xl border border-sand-200 bg-white/70 px-4 py-3 text-xs text-sand-700">
           <span className="font-semibold text-sand-900">Privacy:</span> each
           patient is given an opaque code (e.g. C-001). Names stay on your
-          screen; exported slates and lists use the code by default. Tick{" "}
+          screen; exported slates and lists use the code by default, and the
+          confidential <span className="font-semibold">Name key</span> maps
+          codes back to names. Tick{" "}
           <span className="font-semibold">
-            Include patient names in exported CSVs
+            Include patient names in exports
           </span>{" "}
-          only when you need a named list to work from.
+          only when you need named slate PDFs or lists to work from. Slates
+          containing patient details are intended for local use (e.g.
+          printing) and should not be transmitted over unencrypted email.
         </p>
         <p>
           As soon as the file loads, a summary appears right under it: the
@@ -248,10 +252,8 @@ export default function Guide() {
             the list date to that slate&apos;s OR date, so a patient 7 days from
             target on the list is 28 days overdue on a slate five weeks later.
             The figure on the list is shown beside it. The slate PDF&apos;s
-            overdue marks and the slate CSV&apos;s{" "}
-            <span className="font-semibold">time_to_target_at_surgery_days</span>{" "}
-            column use the same count; the Priority Waitlist and Long-waiters
-            tabs keep the list&apos;s figures.
+            overdue marks use the same count; the Priority Waitlist and
+            Long-waiters tabs keep the list&apos;s figures.
           </li>
           <li>
             The capacity bar shows time used vs. the block, including
@@ -286,6 +288,31 @@ export default function Guide() {
             whether from the hospital&apos;s file or your notes file, is flagged
             at the top of the app with the suggestion to take them off the
             waitlist and rebook them when they are ready for surgery.
+          </li>
+          <li>
+            A case&apos;s length is applied when you press Enter, click{" "}
+            <span className="font-semibold">Set</span> or move on from the
+            field. A slate may run up to 30 minutes past its block. Any change
+            that lengthens cases (editing one, changing a default length, or{" "}
+            <span className="font-semibold">Reset manual durations</span>) and
+            takes a slate further over moves that slate&apos;s least urgent
+            patients off (the edited one included, if it is the least urgent).
+            Each goes to the earliest other slate with room; failing that, they
+            take the place of the least urgent patient across all the slates
+            who ranks below them, and that patient goes back to the waitlist.
+            Only if nobody qualifies do they go to the waitlist themselves. You
+            see who moves and confirm first. Locked slates and patients placed
+            by hand are never moved, so a change that would overbook a locked
+            slate is refused. A new default length applies at once to slated
+            cases that don&apos;t have a length of their own.
+          </li>
+          <li>
+            Setting <span className="font-semibold">Diabetes</span> or{" "}
+            <span className="font-semibold">OSA</span> brings a patient forward
+            in the day: diabetic patients first, then OSA, then everyone else,
+            keeping your running order within each group. Clearing the flag lets
+            them drop back. A clinical flag also counts as the reason for
+            booking a patient out of order.
           </li>
           <li>
             Edit a case&apos;s duration or clinical flags, or set a date a
@@ -328,8 +355,7 @@ export default function Guide() {
           <li>
             Export each slate as a one-page{" "}
             <span className="font-semibold">PDF</span> (surgeon and date
-            prominent, room for handwritten notes), as a{" "}
-            <span className="font-semibold">CSV</span>, or all slates at once.{" "}
+            prominent, room for handwritten notes), or all slates at once.{" "}
             <span className="font-semibold">Export all slates (PDF)</span> is at
             the top of the section.
           </li>
@@ -342,9 +368,7 @@ export default function Guide() {
           priority order — the order on the Priority waitlist tab, which within
           one benchmark class is strictly first-in, first-out — and, if not,
           why. The same mark is printed on the slate PDF (top of the notes
-          column, with a key at the foot of the page) and written to the slate
-          CSV as the <span className="font-semibold">booking_order</span> and{" "}
-          <span className="font-semibold">booking_order_reason</span> columns.
+          column, with a key at the foot of the page).
         </p>
         <p>
           <span className="font-semibold">
@@ -405,10 +429,7 @@ export default function Guide() {
             <span className="font-semibold">
               1 higher-ranked patient held back, no reason recorded
             </span>
-            . That line is printed on the slate PDF, and the count is in the
-            slate CSV&apos;s{" "}
-            <span className="font-semibold">slate_held_back_no_reason</span>{" "}
-            column.
+            . That line is printed on the slate PDF.
           </li>
           <li>
             A patient held back without consequence — nobody lower-ranked is

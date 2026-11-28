@@ -42,6 +42,9 @@ import {
   buildCaseSchedule,
   caseFitsInSlate,
   planDropWithCascade,
+  planDurationsChange,
+  OVERBOOK_ALLOWANCE_MIN,
+  orderByClinicalFlags,
   describePlacement,
   PlacementWarning,
   planOptimizeUtilization,
@@ -132,6 +135,9 @@ type OfficeTab = "setup" | "slates" | "waitlist" | "long";
 // patient information is written to browser storage of any kind: the uploaded
 // waitlist lives in memory for as long as the tab is open, and nowhere else.
 const OFFICE_TAB_KEY = "slatebuilder-office-tab";
+// Shown wherever exports may carry patient names.
+const NAMED_EXPORT_WARNING =
+  "Slates containing patient details are intended for local use (e.g. printing) and should not be transmitted over unencrypted email.";
 // Highest notes revision seen on this machine. A number, not patient data.
 const NOTES_REVISION_KEY = "slatebuilder-office-notes-revision";
 // The newest notes timestamp this computer has worked with. Timestamps rather
@@ -607,6 +613,62 @@ function FarUnavailablePanel({
         Got it
       </button>
     </section>
+  );
+}
+
+// A case length that is applied only once the person is done typing: on
+// Enter, on the Set button, or on leaving the field. Applying each keystroke
+// would turn "240" into 2, then 24, then 240 and act on all three. The
+// commit handler returns false when the length was not applied (refused or
+// cancelled), and the field goes back to the case's current length.
+function DraftMinutesInput({
+  value,
+  onCommit,
+}: {
+  value: number;
+  onCommit: (minutes: number) => boolean;
+}) {
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => setDraft(String(value)), [value]);
+  const commit = () => {
+    const minutes = Math.round(Number(draft));
+    if (!draft.trim() || !Number.isFinite(minutes) || minutes < 10) {
+      setDraft(String(value));
+      return;
+    }
+    if (minutes === value) return;
+    if (!onCommit(minutes)) setDraft(String(value));
+  };
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <input
+        type="number"
+        min={10}
+        step={5}
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={commit}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            commit();
+          } else if (event.key === "Escape") {
+            setDraft(String(value));
+          }
+        }}
+        className="w-20 rounded-md border border-sand-200 bg-white px-2 py-1 text-xs"
+      />
+      {draft !== String(value) && (
+        <button
+          type="button"
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={commit}
+          className="rounded-lg bg-slateBlue-700 px-2 py-1 text-[11px] font-semibold text-white"
+        >
+          Set
+        </button>
+      )}
+    </span>
   );
 }
 
@@ -2376,15 +2438,93 @@ export default function Home() {
   // the caller to know the slate index, which is why the control existed only
   // on slate cards -- the one annotation that could not be edited from the
   // list where staff actually review patients.
-  const updateDuration = (caseId: string, value: string) => {
-    const minutes = Number(value);
-    if (!Number.isFinite(minutes) || minutes <= 0) return;
-    setDurationOverrides((prev) => ({ ...prev, [caseId]: minutes }));
-    touchAnnotations(caseId);
-    patchCaseInSlates(caseId, (item) => ({
-      ...item,
-      estimatedDurationMin: minutes,
-    }));
+  // Case lengths going up, from any source (one case edited, a default
+  // length changed, manual lengths reset). A slate may run up to
+  // OVERBOOK_ALLOWANCE_MIN past its block; a slate pushed further gives up its
+  // least urgent patients, who go to the earliest other slate with room or
+  // take the place of the least urgent patient overall (who goes back to the
+  // waitlist). See planDurationsChange. Shows who moves and asks first.
+  // Returns whether the change was made; `apply` records the change itself
+  // (overrides or defaults) once it is.
+  const changeLengths = (
+    minutes: Record<string, number>,
+    what: string,
+    apply: () => void,
+  ): boolean => {
+    const pinned: Record<string, boolean> = {};
+    slateSlots.forEach((slot, i) => {
+      (orderedSlates[i] ?? []).forEach((c) => {
+        if (manualPlacements[c.caseId] === slot.dateISO) pinned[c.caseId] = true;
+      });
+    });
+    const plan = planDurationsChange({
+      slates: slateSlots.map((slot, i) => ({
+        dateISO: slot.dateISO,
+        blockMinutes: slot.blockMinutes,
+        locked: Boolean(lockedSlates[slot.dateISO]),
+        cases: orderedSlates[i] ?? [],
+      })),
+      minutes,
+      pinned,
+      priorityMode,
+    });
+    if (!plan.ok) {
+      window.alert(
+        plan.reason === "locked"
+          ? `${what} would put the locked ${plan.dateISO} slate more than ${OVERBOOK_ALLOWANCE_MIN} minutes over its block. Unlock that slate first.`
+          : plan.reason === "too_long"
+            ? `${what} would make a case on the ${plan.dateISO} slate longer than the day's block plus ${OVERBOOK_ALLOWANCE_MIN} minutes (${plan.limitMinutes} min).`
+            : `${what} would put the ${plan.dateISO} slate more than ${OVERBOOK_ALLOWANCE_MIN} minutes over its block, and the only patients who could make room were placed there by hand. Move one of them first.`,
+      );
+      return false;
+    }
+    if (plan.moves.length > 0) {
+      const lines = plan.moves.map((m) =>
+        m.toDateISO
+          ? `• ${m.displayLabel}: ${m.fromDateISO} → ${m.toDateISO}`
+          : `• ${m.displayLabel}: off ${m.fromDateISO}, back to the waitlist`,
+      );
+      const ok = window.confirm(
+        `${what} puts a slate more than ${OVERBOOK_ALLOWANCE_MIN} minutes over its block. To keep the slates within limits, the least urgent patients move:\n\n${lines.join("\n")}\n\nGo ahead?`,
+      );
+      if (!ok) return false;
+    }
+    apply();
+    // A slate that gave patients up keeps its running order; a slate that
+    // took one is put back in priority order.
+    const received = new Set(plan.moves.map((m) => m.toDateISO).filter(Boolean));
+    const next = plan.slates.map((cases, i) =>
+      received.has(slateSlots[i]?.dateISO) ? sortSlateByPriority(cases) : cases,
+    );
+    setOrderedSlates(next);
+    setOrderedSlateCaseIds(next.map((slate) => slate.map((c) => c.caseId)));
+    return true;
+  };
+
+  // One case's length. Returns whether it was applied.
+  const updateDuration = (caseId: string, minutes: number): boolean => {
+    if (!Number.isFinite(minutes) || minutes <= 0) return false;
+    const label =
+      officeCasesWithOverrides.find((c) => c.caseId === caseId)?.displayLabel ?? caseId;
+    return changeLengths({ [caseId]: minutes }, `${minutes} minutes for ${label}`, () => {
+      setDurationOverrides((prev) => ({ ...prev, [caseId]: minutes }));
+      touchAnnotations(caseId);
+    });
+  };
+
+  // A default length (Setup). Slated cases without a length of their own
+  // take it at once, under the same limits. Returns whether it was applied.
+  const updateDefaultDuration = (key: keyof DefaultDurations, minutes: number): boolean => {
+    const nextDefaults = { ...defaultDurations, [key]: minutes };
+    const changed: Record<string, number> = {};
+    orderedSlates.flat().forEach((item) => {
+      if (durationOverrides[item.caseId] !== undefined) return;
+      const length = applyDefaultDuration(item, nextDefaults).estimatedDurationMin;
+      if (length !== item.estimatedDurationMin) changed[item.caseId] = length;
+    });
+    return changeLengths(changed, `A default of ${minutes} minutes`, () =>
+      setDefaultDurations(nextDefaults),
+    );
   };
 
   // Patches a case's live copy inside whichever slate currently holds it (a
@@ -2425,10 +2565,27 @@ export default function Home() {
       },
     }));
     touchAnnotations(caseId);
-    patchCaseInSlates(caseId, (item) => ({
-      ...item,
-      flags: { ...item.flags, [flag]: value },
-    }));
+    // Diabetes and OSA bring a patient forward in the day (diabetes first);
+    // clearing them lets the patient drop back among the rest. The running
+    // order within each group is kept.
+    const reorders = flag === "diabetes" || flag === "osa";
+    setOrderedSlates((prev) => {
+      let changed = false;
+      const next = prev.map((slate) => {
+        if (!slate.some((item) => item.caseId === caseId)) return slate;
+        changed = true;
+        const patched = slate.map((item) =>
+          item.caseId === caseId
+            ? { ...item, flags: { ...item.flags, [flag]: value } }
+            : item,
+        );
+        return reorders ? orderByClinicalFlags(patched) : patched;
+      });
+      if (changed && reorders) {
+        setOrderedSlateCaseIds(next.map((slate) => slate.map((item) => item.caseId)));
+      }
+      return changed ? next : prev;
+    });
   };
 
   // Searches slate slots in date order for the first unlocked one the
@@ -2758,15 +2915,12 @@ export default function Home() {
   };
 
   const resetDurationOverrides = () => {
-    setDurationOverrides({});
-    setOrderedSlates((prev) =>
-      prev.map((slate) =>
-        slate.map((item) => ({
-          ...item,
-          estimatedDurationMin: applyDefaultDuration(item, defaultDurations)
-            .estimatedDurationMin,
-        })),
-      ),
+    const lengths: Record<string, number> = {};
+    orderedSlates.flat().forEach((item) => {
+      lengths[item.caseId] = applyDefaultDuration(item, defaultDurations).estimatedDurationMin;
+    });
+    changeLengths(lengths, "Resetting case lengths to the defaults", () =>
+      setDurationOverrides({}),
     );
   };
 
@@ -2867,75 +3021,6 @@ export default function Home() {
     setOptimizeReport({ perSlate, unplacedOverdue });
     setMovedCaseIds({});
     // Hand-placed cases were not moved, so their placements still stand.
-  };
-
-  const downloadSlateCsv = (slateIndex: number) => {
-    if (!slateSlots[slateIndex] || !orderedSlates[slateIndex]) return;
-    const orderedSlate = orderedSlates[slateIndex];
-    const dateISO = slateSlots[slateIndex].dateISO;
-    const date = new Date(`${dateISO}T00:00:00`);
-    const startMinutes = getBlockStartMinutes(date);
-    const rows = [
-      [
-        "order",
-        "case_id",
-        ...(includeNamesInExports ? ["patient_label"] : []),
-        "start_time",
-        "end_time",
-        "turnaround_after_min",
-        "patient_type",
-        "procedure_name",
-        "benchmark_weeks",
-        "time_to_target_days",
-        "time_to_target_at_surgery_days",
-        "estimated_duration_min",
-        "unavailable_until",
-        "surgeon_id",
-        ...clinicalFlagDefinitions.map((flag) => flag.csvColumn),
-        "priority_score",
-        "booking_order",
-        "booking_order_reason",
-        "slate_held_back_no_reason",
-      ],
-    ];
-
-    let cursor = startMinutes;
-    orderedSlate.forEach((item, index) => {
-      const start = cursor;
-      const end = cursor + Math.round(item.estimatedDurationMin);
-      const tatAfter = index < orderedSlate.length - 1;
-      cursor = end + (tatAfter ? TURNAROUND_MINUTES : 0);
-      const order = bookingOrder[item.caseId];
-      rows.push([
-        String(index + 1),
-        item.caseId,
-        ...(includeNamesInExports ? [item.displayLabel] : []),
-        formatMinutesToTime(start),
-        formatMinutesToTime(end),
-        tatAfter ? String(TURNAROUND_MINUTES) : "0",
-        item.inpatient ? "Inpatient" : "Day Case",
-        item.procedureName ?? "",
-        String(item.benchmarkWeeks),
-        String(item.timeToTargetDays),
-        String(timeToTargetOn(item.timeToTargetDays, listDateISO, dateISO)),
-        String(item.estimatedDurationMin),
-        item.unavailableUntil ?? "",
-        item.surgeonId,
-        ...clinicalFlagDefinitions.map((flag) =>
-          item.flags?.[flag.key] ? "yes" : "no",
-        ),
-        item.priorityScore.toFixed(2),
-        order ? BOOKING_ORDER_TEXT[order.status].label : "",
-        order ? order.reasons.join("; ") : "",
-        // About the slate, not the row: how many higher-ranked patients were
-        // held back from it with no reason recorded. Repeated on every row so
-        // the figure survives sorting and filtering in a spreadsheet.
-        String(putOffCountByDate[dateISO] ?? 0),
-      ]);
-    });
-
-    const csv = serializeCsv(rows);
-    downloadFile(`office_slate_${dateISO}_${slateIndex + 1}.csv`, csv);
   };
 
   // The surgeon name comes from the uploaded waitlist's SURGEON field
@@ -3411,15 +3496,9 @@ export default function Home() {
                   ))}
                   <label className="flex items-center gap-2">
                     Duration (min)
-                    <input
-                      type="number"
-                      min={10}
-                      step={5}
+                    <DraftMinutesInput
                       value={item.estimatedDurationMin}
-                      onChange={(event) =>
-                        updateDuration(item.caseId, event.target.value)
-                      }
-                      className="w-20 rounded-md border border-sand-200 bg-white px-2 py-1 text-xs"
+                      onCommit={(minutes) => updateDuration(item.caseId, minutes)}
                     />
                   </label>
                   <AssumedLengthNote
@@ -3836,13 +3915,22 @@ export default function Home() {
                   />
                   <span>
                     <span className="font-semibold text-sand-900">
-                      Include patient names in exported CSVs
+                      Include patient names in exports
                     </span>
                     <span className="block text-sand-600">
-                      Off (recommended): exports carry only the opaque case
-                      code. On: adds a patient_label column. The screen always
-                      shows names either way.
+                      Off (recommended): slate PDFs and lists carry only the
+                      opaque case code, and the confidential name key maps codes
+                      to names. On: they show names too. The screen always shows
+                      names either way.
                     </span>
+                    {includeNamesInExports && (
+                      <span
+                        role="note"
+                        className="mt-1 block font-semibold text-rose-700"
+                      >
+                        {NAMED_EXPORT_WARNING}
+                      </span>
+                    )}
                   </span>
                 </label>
               </div>
@@ -4474,18 +4562,9 @@ export default function Home() {
                         className="flex items-center justify-between gap-3 text-xs text-sand-700"
                       >
                         {label}
-                        <input
-                          type="number"
-                          min={10}
-                          step={5}
+                        <DraftMinutesInput
                           value={defaultDurations[key] ?? STANDARD_DURATIONS[key]}
-                          onChange={(event) =>
-                            setDefaultDurations((prev) => ({
-                              ...prev,
-                              [key]: Number(event.target.value),
-                            }))
-                          }
-                          className="w-20 rounded-md border border-sand-200 bg-white px-2 py-1 text-xs"
+                          onCommit={(minutes) => updateDefaultDuration(key, minutes)}
                         />
                       </label>
                     ))}
@@ -4524,6 +4603,11 @@ export default function Home() {
                   Reorder cases manually after optimization and adjust durations
                   as needed.
                 </p>
+                {includeNamesInExports && (
+                  <p role="note" className="mt-1 text-xs font-semibold text-rose-700">
+                    Exports include patient names. {NAMED_EXPORT_WARNING}
+                  </p>
+                )}
               </div>
               <div className="flex flex-wrap gap-2">
                 {slates && slateSlots.length > 0 && (
@@ -4811,14 +4895,6 @@ export default function Home() {
                             </button>
                             <button
                               type="button"
-                              onClick={() => downloadSlateCsv(slateIndex)}
-                              aria-label="Export slate CSV"
-                              className="rounded-lg border border-slateBlue-200 bg-white px-3 py-1 text-xs font-semibold text-slateBlue-700"
-                            >
-                              CSV
-                            </button>
-                            <button
-                              type="button"
                               onClick={() => downloadMappingCsv(slateIndex)}
                               aria-label="Export name key (confidential)"
                               title="Confidential: opaque case code → patient name, for re-identifying the deidentified slate/CSV exports"
@@ -4972,18 +5048,9 @@ export default function Home() {
                                     )}
                                     <label className="mt-1 flex items-center gap-2 text-xs text-sand-700">
                                       Duration (min)
-                                      <input
-                                        type="number"
-                                        min={10}
-                                        step={5}
+                                      <DraftMinutesInput
                                         value={item.estimatedDurationMin}
-                                        onChange={(event) =>
-                                          updateDuration(
-                                            item.caseId,
-                                            event.target.value,
-                                          )
-                                        }
-                                        className="w-20 rounded-md border border-sand-200 bg-white px-2 py-1 text-xs"
+                                        onCommit={(minutes) => updateDuration(item.caseId, minutes)}
                                       />
                                     </label>
                                     <AssumedLengthNote

@@ -109,6 +109,20 @@ export function sortForSlate(items: ScoredCase[], priorityMode: PriorityMode): S
   });
 }
 
+/**
+ * Diabetic patients go first in the day, then patients with OSA, then
+ * everyone else: both do better early (fasting, and recovery time in the
+ * unit). Within each group the existing running order is kept, so a running
+ * order someone set by hand survives a flag being set or cleared.
+ */
+export function orderByClinicalFlags<T extends PatientCase>(items: T[]): T[] {
+  const tier = (c: T) => (c.flags?.diabetes ? 0 : c.flags?.osa ? 1 : 2);
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => tier(a.item) - tier(b.item) || a.index - b.index)
+    .map(({ item }) => item);
+}
+
 export type ScheduledCase = {
   item: ScoredCase;
   start: number;
