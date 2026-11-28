@@ -70,8 +70,7 @@ await runTake("s09-notes", async (take) => {
   await page.evaluate(() => window.scrollTo(0, 0));
   await take.record();
 
-  // The click lands as the line ends ("...create a notes file on this
-  // computer"), so the Save dialog cut in after it follows the words.
+  // The notes file is the second half of Setup step 1, under the waitlist.
   const notesCard = page.locator("#notes-card");
 
   // The click lands as the line ends ("...start a new notes file on this
