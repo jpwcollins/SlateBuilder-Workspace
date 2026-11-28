@@ -51,8 +51,9 @@ export type PatientCase = {
   /** Human-readable label shown on screen to staff (may contain PHI). */
   displayLabel: string;
   /**
-   * Stable patient reference (the PHN) used only in the browser to derive the
-   * pseudonymized cloud-sync token. Never exported and never sent to the server.
+   * Stable patient reference (the PHN). Matches notes between lists, and is
+   * written only to the confidential name key and to exports the office has
+   * chosen to include patient identifiers in. Never sent to a server.
    */
   patientRef?: string;
   benchmarkWeeks: BenchmarkWeeks;

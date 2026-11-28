@@ -78,7 +78,7 @@ export default function Guide() {
         </a>
       </header>
 
-      <Section title="1. Load this week's waitlist">
+      <Section title="1. Load the waitlist and your notes">
         <p>
           In step 1 on the Setup tab, choose the waitlist file the hospital sent
           — CSV or Excel. Each row is one patient. The importer reads these
@@ -122,11 +122,14 @@ export default function Guide() {
           patient is given an opaque code (e.g. C-001). Names stay on your
           screen; exported slates and lists use the code by default, and the
           confidential <span className="font-semibold">Name key</span> maps
-          codes back to names. Tick{" "}
+          each code back to the patient&apos;s name and PHN. On the Suggested
+          slates tab, tick{" "}
           <span className="font-semibold">
-            Include patient names in exports
+            Include patient identifiers in exports
           </span>{" "}
-          only when you need named slate PDFs or lists to work from. Slates
+          only when you need slate PDFs or lists showing name and PHN to work
+          from; it applies to the Priority waitlist and Long-waiters exports
+          too. Slates
           containing patient details are intended for local use (e.g.
           printing) and should not be transmitted over unencrypted email.
         </p>
@@ -148,21 +151,23 @@ export default function Guide() {
         </p>
       </Section>
 
-      <Section title="2. Notes file">
+      <Section title="Your notes file (still step 1)">
         <p>
-          Optional. The card shows one step at a time. The first time on a
-          computer, choose{" "}
+          Optional, and right under the waitlist summary, because notes are
+          matched to the patients on the list. It shows one step at a time.
+          The first time on a computer, choose{" "}
           <span className="font-semibold">Open my notes file</span> if your
-          office has kept notes before, or{" "}
+          office has kept notes before, or, once per office,{" "}
           <span className="font-semibold">Start a new notes file</span>: pick
           where it goes, choose a passphrase and{" "}
           <span className="font-semibold">Create notes file</span>. You can do
           this before you have any notes; the file starts empty and fills as
           you work. It is always encrypted on disk. After that the
-          card remembers the file, so each week it only asks for the passphrase:{" "}
+          app remembers the file, so as soon as the waitlist loads the cursor is
+          in the passphrase box:{" "}
           <span className="font-semibold">Unlock and load notes</span> brings
           last week&apos;s notes onto this week&apos;s list, matched to whoever
-          is still on it. While you work, the card is a single line saying your
+          is still on it. While you work, this part is a single line saying your
           notes are saving themselves. See{" "}
           <span className="font-semibold">Saving your work between weeks</span>{" "}
           below.
@@ -170,12 +175,12 @@ export default function Guide() {
         <p className="rounded-xl border border-rose-200 bg-rose-50/70 px-4 py-3 text-xs text-rose-900">
           <span className="font-semibold">Use Chrome or Edge.</span> Only they
           can keep one notes file on this computer and save to it automatically.
-          In other browsers this step shows a red warning, and every save
+          In other browsers step 1 shows a red warning, and every save
           becomes a separate download.
         </p>
       </Section>
 
-      <Section title="3. OR dates">
+      <Section title="2. OR dates">
         <ul className="list-disc pl-5">
           <li>
             <span className="font-semibold">OR dates</span> — choose up to
@@ -386,8 +391,8 @@ export default function Guide() {
               "Nobody who ranks ahead of this patient, and who was there to be booked for this date, is still waiting or booked later.",
             ],
             [
-              <span key="o" className="font-semibold text-sky-800">
-                Optimization (blue clock)
+              <span key="o" className="font-semibold text-violet-800">
+                Utilization (violet clock)
               </span>,
               "Booked ahead of someone higher-ranked, and nobody placed it there by hand: the tool chose this mix of cases to make best use of the OR time. Typically a long case that would not fit was passed by shorter ones.",
             ],
@@ -479,7 +484,7 @@ export default function Guide() {
           is never asked about — though a recorded reason, where there is one,
           is what gets shown. A flag does not turn the tool&apos;s own choice
           into a clinical exception: where nobody placed the case by hand, the
-          mark stays Optimization.
+          mark stays Utilization.
         </p>
         <p>
           Reasons are saved with your other notes and follow the patient from
@@ -561,14 +566,14 @@ export default function Guide() {
 
         <p className="font-semibold text-sand-900">Link one file, once</p>
         <p>
-          In step 2, choose{" "}
+          In step 1, under the waitlist, choose{" "}
           <span className="font-semibold">Start a new notes file</span> the
           first time, or{" "}
           <span className="font-semibold">Open my notes file</span> if this
           office has saved notes before. From then on every save replaces that
           one file instead of leaving a new copy in Downloads each week, which
           is what stops an office ending up with several notes files and loading
-          the wrong one. Step 2 shows which file you are linked to.
+          the wrong one. Step 1 shows which file you are linked to.
         </p>
         <p>
           Pick a folder your office already uses for confidential documents, and{" "}
@@ -583,7 +588,7 @@ export default function Guide() {
           </span>{" "}
           on a desktop or laptop, with the app opened at its https:// address.
           Safari and Firefox cannot link a file, and no browser can when the app
-          is opened over plain http://. In those cases step 2 shows a red
+          is opened over plain http://. In those cases step 1 shows a red
           warning, and every save downloads a new copy instead. The copies pile
           up with only a date to tell them apart, and loading an older one by
           mistake loses the newer notes. Switch browsers if you possibly can; if

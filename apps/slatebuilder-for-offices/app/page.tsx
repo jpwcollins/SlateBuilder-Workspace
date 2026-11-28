@@ -138,6 +138,17 @@ const OFFICE_TAB_KEY = "slatebuilder-office-tab";
 // Shown wherever exports may carry patient names.
 const NAMED_EXPORT_WARNING =
   "Slates containing patient details are intended for local use (e.g. printing) and should not be transmitted over unencrypted email.";
+// What identifies a patient on an export when identifiers are included: the
+// name, then the PHN and the case code on the line beneath. A list loaded
+// without a name shows the PHN as its label, so it is not repeated.
+function exportIdentity(item: { displayLabel: string; patientRef?: string; caseId: string }) {
+  const phn = item.patientRef?.trim();
+  const showPhn = phn && phn !== item.displayLabel.trim();
+  return {
+    primary: item.displayLabel,
+    secondary: showPhn ? `PHN ${phn} · ${item.caseId}` : item.caseId,
+  };
+}
 // Highest notes revision seen on this machine. A number, not patient data.
 const NOTES_REVISION_KEY = "slatebuilder-office-notes-revision";
 // The newest notes timestamp this computer has worked with. Timestamps rather
@@ -317,9 +328,9 @@ function signatureOf(annotations: Record<string, PatientAnnotation>): string {
 }
 
 // Numbered heading for the Setup tab. The numbers are not decoration: the
-// three steps are genuinely sequential — a waitlist has to be loaded before
-// notes can be matched against it, and the rules affect what the slates look
-// like once both are in.
+// steps are genuinely sequential — the waitlist and its notes come first (notes
+// are matched to the patients on the list), then the OR dates, which lead
+// straight to the slates.
 function StepHeading({
   step,
   title,
@@ -944,7 +955,7 @@ export default function Home() {
   const [optimizeReport, setOptimizeReport] = useState<OptimizeReport | null>(
     null,
   );
-  const [includeNamesInExports, setIncludeNamesInExports] = useState(false);
+  const [includeIdentifiersInExports, setIncludeIdentifiersInExports] = useState(false);
   const [activeTab, setActiveTab] = useState<OfficeTab>("setup");
   const [expandedCaseIds, setExpandedCaseIds] = useState<
     Record<string, boolean>
@@ -1074,6 +1085,17 @@ export default function Home() {
       setUploadSummary(
         `✓ ${result.cases.length} patient${result.cases.length === 1 ? "" : "s"} loaded${kept}${skipped}`,
       );
+      // The notes come next, in the same step: if this computer remembers the
+      // notes file, the passphrase is the only thing left to type.
+      window.requestAnimationFrame(() => {
+        const field = document.getElementById("notes-passphrase");
+        if (field instanceof HTMLInputElement) {
+          field.focus({ preventScroll: true });
+          document
+            .getElementById("notes-card")
+            ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      });
     }
   }, [csvText, uploadNonce]);
 
@@ -3062,8 +3084,9 @@ export default function Home() {
           0,
           -timeToTargetOn(item.timeToTargetDays, listDateISO, dateISO),
         ),
-        primary: includeNamesInExports ? item.displayLabel : item.caseId,
-        secondary: includeNamesInExports ? item.caseId : undefined,
+        ...(includeIdentifiersInExports
+          ? exportIdentity(item)
+          : { primary: item.caseId }),
         procedure: item.procedureName ?? "",
         flags: clinicalFlagDefinitions
           .filter((flag) => item.flags?.[flag.key])
@@ -3131,8 +3154,9 @@ export default function Home() {
     if (orderedByUrgency.length === 0) return;
     const rows: WaitlistPdfRow[] = orderedByUrgency.map((item, index) => ({
       rank: index + 1,
-      primary: includeNamesInExports ? item.displayLabel : item.caseId,
-      secondary: includeNamesInExports ? item.caseId : undefined,
+      ...(includeIdentifiersInExports
+        ? exportIdentity(item)
+        : { primary: item.caseId }),
       procedure: item.procedureName ?? "",
       benchmarkWeeks: item.benchmarkWeeks,
       timeToTargetDays: item.timeToTargetDays,
@@ -3158,11 +3182,11 @@ export default function Home() {
     if (!orderedSlates[slateIndex] || orderedSlates[slateIndex].length === 0)
       return;
     const dateISO = slateSlots[slateIndex]?.dateISO ?? "undated";
-    // The reidentification key: opaque code -> patient label. Keep this file
-    // secured and separate from the deidentified slate CSV.
-    const rows = [["case_id", "patient_label"]];
+    // The reidentification key: opaque code -> patient name and PHN. Keep
+    // this file secured and separate from the deidentified slate exports.
+    const rows = [["case_id", "patient_name", "phn"]];
     orderedSlates[slateIndex].forEach((item) =>
-      rows.push([item.caseId, item.displayLabel]),
+      rows.push([item.caseId, item.displayLabel, item.patientRef ?? ""]),
     );
     const csv = serializeCsv(rows);
     downloadFile(
@@ -3177,7 +3201,7 @@ export default function Home() {
       [
         "order",
         "case_id",
-        ...(includeNamesInExports ? ["patient_label"] : []),
+        ...(includeIdentifiersInExports ? ["patient_name", "phn"] : []),
         "status",
         "patient_type",
         "benchmark_weeks",
@@ -3194,7 +3218,9 @@ export default function Home() {
       rows.push([
         String(index + 1),
         item.caseId,
-        ...(includeNamesInExports ? [item.displayLabel] : []),
+        ...(includeIdentifiersInExports
+          ? [item.displayLabel, item.patientRef ?? ""]
+          : []),
         selectedCaseIds.has(item.caseId) ? "Slated" : "Waiting",
         item.inpatient ? "Inpatient" : "Day Case",
         String(item.benchmarkWeeks),
@@ -3220,7 +3246,7 @@ export default function Home() {
         "urgency_class",
         "days_over_target",
         "case_id",
-        ...(includeNamesInExports ? ["patient_label"] : []),
+        ...(includeIdentifiersInExports ? ["patient_name", "phn"] : []),
         "benchmark_weeks",
         "time_to_target_days",
         "surgeon_id",
@@ -3235,7 +3261,9 @@ export default function Home() {
           group.label,
           String(Math.abs(item.timeToTargetDays)),
           item.caseId,
-          ...(includeNamesInExports ? [item.displayLabel] : []),
+          ...(includeIdentifiersInExports
+          ? [item.displayLabel, item.patientRef ?? ""]
+          : []),
           String(item.benchmarkWeeks),
           String(item.timeToTargetDays),
           item.surgeonId,
@@ -3259,8 +3287,9 @@ export default function Home() {
         rank += 1;
         rows.push({
           rank,
-          primary: includeNamesInExports ? item.displayLabel : item.caseId,
-          secondary: includeNamesInExports ? item.caseId : undefined,
+          ...(includeIdentifiersInExports
+            ? exportIdentity(item)
+            : { primary: item.caseId }),
           procedure: item.procedureName ?? "",
           benchmarkWeeks: item.benchmarkWeeks,
           timeToTargetDays: item.timeToTargetDays,
@@ -3670,6 +3699,7 @@ export default function Home() {
     <label className="flex flex-col gap-1.5 text-xs text-sand-700">
       Passphrase
       <input
+        id="notes-passphrase"
         type="password"
         value={openPassphrase}
         onChange={(event) => setOpenPassphrase(event.target.value)}
@@ -3689,6 +3719,35 @@ export default function Home() {
     >
       {notesBusy ? "Unlocking…" : "Unlock and load notes"}
     </button>
+  );
+  // Beside the waitlist exports: the identifiers setting lives on the
+  // Suggested slates tab, so say here what these exports will carry.
+  const identifiersNote = (
+    <p
+      className={`w-full text-xs ${
+        includeIdentifiersInExports
+          ? "font-semibold text-rose-700"
+          : "text-sand-600"
+      }`}
+    >
+      {includeIdentifiersInExports
+        ? "Exports include patient name and PHN."
+        : "Exports show case codes only, no identifiers."}{" "}
+      <button
+        type="button"
+        onClick={() => {
+          setActiveTab("slates");
+          window.requestAnimationFrame(() =>
+            document
+              .getElementById("identifiers-setting")
+              ?.scrollIntoView({ block: "center" }),
+          );
+        }}
+        className="font-semibold text-slateBlue-700 underline"
+      >
+        Change
+      </button>
+    </p>
   );
   const authorField = (
     <label className="flex flex-col gap-1.5 text-xs text-sand-700">
@@ -3877,15 +3936,65 @@ export default function Home() {
       {activeTab === "setup" && (
         <>
           {/* Setup reads top to bottom in the order the work happens each
-              week: load the list (and see at once what it holds), bring in
-              last week's notes, set the OR dates, then go to the slates.
-              Nothing below the step you are on should need a trip back up. */}
+              time: load the list (and see at once what it holds) with the
+              notes on it, set the OR dates, then go to the slates. Nothing
+              below the step you are on should need a trip back up. */}
           <section className="card p-6">
-            <StepHeading step={1} title="Load this week's waitlist" />
+            <StepHeading step={1} title="Load the waitlist and your notes" />
             <p className="mt-1 text-sm text-sand-700">
-              The file the hospital sent, as CSV or Excel. It is read here in
-              your browser and is not uploaded anywhere.
+              The file the hospital sent, as CSV or Excel, then your notes
+              from last time. Both are read here in your browser and are not
+              uploaded anywhere.
             </p>
+            {canBindFile === false && notesStage !== "working" && (
+              // Not a soft suggestion. Without a linked file every save is a
+              // fresh download, and the office is one wrong double-click away
+              // from loading last month's copy and losing this week's notes --
+              // with nothing in the app able to notice.
+              <div
+                role="alert"
+                className="mt-4 rounded-xl border-2 border-rose-400 bg-rose-50 px-4 py-3 text-xs text-rose-900"
+              >
+                <p className="text-sm font-semibold">
+                  {isSecurePage
+                    ? "Please use Google Chrome or Microsoft Edge"
+                    : "This page must be opened over https://"}
+                </p>
+                <p className="mt-1.5">
+                  {isSecurePage
+                    ? "This browser cannot keep a notes file on your computer. "
+                    : "Opened over a plain http:// address, no browser can keep a notes file on your computer. "}
+                  Instead, every save downloads a new copy, and they pile up in
+                  Downloads with nothing but a date to tell them apart. Load an
+                  older copy by mistake and the newer notes are lost — and
+                  Downloads is often synced to a personal cloud account.
+                </p>
+                <p className="mt-1.5 font-semibold">
+                  {isSecurePage
+                    ? "Open SlateBuilder in Chrome or Edge on a desktop or laptop computer before you start."
+                    : "Open SlateBuilder at its https:// address before you start."}{" "}
+                  If you carry on here, keep exactly one notes file and delete
+                  older copies after every save.
+                </p>
+                {isSecurePage && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard
+                        ?.writeText(window.location.href)
+                        .then(() => setPageLinkCopied(true))
+                        .catch(() => undefined);
+                    }}
+                    className="mt-2 rounded-lg border border-rose-300 bg-white px-3 py-1 font-semibold text-rose-800"
+                  >
+                    {pageLinkCopied
+                      ? "Link copied — paste it into Chrome or Edge"
+                      : "Copy this page’s link"}
+                  </button>
+                )}
+              </div>
+            )}
+
             <div className="mt-4 flex flex-col gap-4">
               <div className="rounded-xl border border-dashed border-sand-300 bg-white/70 p-4">
                 <div className="flex flex-wrap items-center gap-3">
@@ -3904,35 +4013,6 @@ export default function Home() {
                     Clear waitlist
                   </button>
                 </div>
-                <label className="mt-3 flex items-start gap-2 text-xs text-sand-700">
-                  <input
-                    type="checkbox"
-                    checked={includeNamesInExports}
-                    onChange={(event) =>
-                      setIncludeNamesInExports(event.target.checked)
-                    }
-                    className="mt-0.5"
-                  />
-                  <span>
-                    <span className="font-semibold text-sand-900">
-                      Include patient names in exports
-                    </span>
-                    <span className="block text-sand-600">
-                      Off (recommended): slate PDFs and lists carry only the
-                      opaque case code, and the confidential name key maps codes
-                      to names. On: they show names too. The screen always shows
-                      names either way.
-                    </span>
-                    {includeNamesInExports && (
-                      <span
-                        role="note"
-                        className="mt-1 block font-semibold text-rose-700"
-                      >
-                        {NAMED_EXPORT_WARNING}
-                      </span>
-                    )}
-                  </span>
-                </label>
               </div>
 
               {/* The snapshot is the answer to "is this the list I expected?",
@@ -4059,17 +4139,20 @@ export default function Home() {
                 </div>
               )}
             </div>
-          </section>
 
-          {/* One card for the notes file: restoring and saving are the same
-              file, so they live in the same place. The card changes with the
-              situation rather than showing every control at once. */}
-          <section
-            className={`card p-6 ${hasWaitlist ? "" : "opacity-60"}`}
+          {/* The notes file, in the same step as the list: notes only mean
+              something matched to the patients on it, and once the file is
+              set up, bringing them in is a passphrase, not a decision.
+              Restoring and saving are the same file, so they live here
+              together, showing only what fits the situation. */}
+          <div
+            className={`mt-6 border-t border-sand-200 pt-5 ${hasWaitlist ? "" : "opacity-60"}`}
             id="notes-card"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <StepHeading step={2} title="Notes file" optional />
+              <h3 className="text-base font-semibold text-slateBlue-900">
+                Your notes file
+              </h3>
               {notesStage === "working" && (
                 <span className="rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
                   ✓{" "}
@@ -4081,55 +4164,6 @@ export default function Home() {
               )}
             </div>
 
-            {canBindFile === false && notesStage !== "working" && (
-              // Not a soft suggestion. Without a linked file every save is a
-              // fresh download, and the office is one wrong double-click away
-              // from loading last month's copy and losing this week's notes --
-              // with nothing in the app able to notice.
-              <div
-                role="alert"
-                className="mt-4 rounded-xl border-2 border-rose-400 bg-rose-50 px-4 py-3 text-xs text-rose-900"
-              >
-                <p className="text-sm font-semibold">
-                  {isSecurePage
-                    ? "Please use Google Chrome or Microsoft Edge"
-                    : "This page must be opened over https://"}
-                </p>
-                <p className="mt-1.5">
-                  {isSecurePage
-                    ? "This browser cannot keep a notes file on your computer. "
-                    : "Opened over a plain http:// address, no browser can keep a notes file on your computer. "}
-                  Instead, every save downloads a new copy, and they pile up in
-                  Downloads with nothing but a date to tell them apart. Load an
-                  older copy by mistake and the newer notes are lost — and
-                  Downloads is often synced to a personal cloud account.
-                </p>
-                <p className="mt-1.5 font-semibold">
-                  {isSecurePage
-                    ? "Open SlateBuilder in Chrome or Edge on a desktop or laptop computer before you start."
-                    : "Open SlateBuilder at its https:// address before you start."}{" "}
-                  If you carry on here, keep exactly one notes file and delete
-                  older copies after every save.
-                </p>
-                {isSecurePage && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void navigator.clipboard
-                        ?.writeText(window.location.href)
-                        .then(() => setPageLinkCopied(true))
-                        .catch(() => undefined);
-                    }}
-                    className="mt-2 rounded-lg border border-rose-300 bg-white px-3 py-1 font-semibold text-rose-800"
-                  >
-                    {pageLinkCopied
-                      ? "Link copied — paste it into Chrome or Edge"
-                      : "Copy this page’s link"}
-                  </button>
-                )}
-              </div>
-            )}
-
             {/* The card shows only the step that fits where the office is:
                 choosing a file the first time, unlocking it each week,
                 setting up a new one, or -- most of the time -- nothing but a
@@ -4139,7 +4173,7 @@ export default function Home() {
                 <p className="text-sm text-sand-700">
                   {hasWaitlist
                     ? "Your notes carry over from week to week — unavailable dates, case lengths, clinical flags, reasons. Has this office kept a notes file before?"
-                    : "Load this week's waitlist first: notes are matched to the patients on it."}
+                    : "Load the waitlist above first: notes are matched to the patients on it."}
                 </p>
                 <div className="flex flex-wrap gap-3">
                   {canBindFile ? (
@@ -4163,14 +4197,18 @@ export default function Home() {
                       />
                     </label>
                   )}
+                </div>
+                <p className="text-xs text-sand-600">
+                  First time?{" "}
                   <button
                     type="button"
                     onClick={() => void startNewNotesFile()}
-                    className="rounded-lg border border-slateBlue-200 bg-white px-5 py-2.5 text-sm font-semibold text-slateBlue-700"
+                    className="font-semibold text-slateBlue-700 underline"
                   >
                     Start a new notes file
-                  </button>
-                </div>
+                  </button>{" "}
+                  — once per office. It can start empty.
+                </p>
                 {!canBindFile && notesFile && (
                   <div className="flex flex-wrap items-end gap-3">
                     {unlockField}
@@ -4396,10 +4434,11 @@ export default function Home() {
                 can recover it if the passphrase is lost.
               </p>
             </details>
+          </div>
           </section>
 
           <section className={`card p-6 ${hasWaitlist ? "" : "opacity-60"}`}>
-            <StepHeading step={3} title="OR dates" />
+            <StepHeading step={2} title="OR dates" />
             <p className="mt-1 text-sm text-sand-700">
               Defaults to 3, 5, and 7 weeks from today — confirm these match
               your actual OR dates before finalizing a slate.
@@ -4532,13 +4571,6 @@ export default function Home() {
                     any procedure the app doesn&apos;t recognise.
                   </dd>
                 </dl>
-                <p className="mt-2 text-sand-600">
-                  Where a case&apos;s length rests on an assumption (no approach
-                  in the name, or a procedure the app doesn&apos;t know), its
-                  card says so and the note after loading lists it.
-                  &quot;Procedure Not Performed&quot; and procedural sedation
-                  (PS) rows are left out.
-                </p>
               </details>
               {durationsOpen && (
                 <>
@@ -4603,11 +4635,6 @@ export default function Home() {
                   Reorder cases manually after optimization and adjust durations
                   as needed.
                 </p>
-                {includeNamesInExports && (
-                  <p role="note" className="mt-1 text-xs font-semibold text-rose-700">
-                    Exports include patient names. {NAMED_EXPORT_WARNING}
-                  </p>
-                )}
               </div>
               <div className="flex flex-wrap gap-2">
                 {slates && slateSlots.length > 0 && (
@@ -4637,6 +4664,42 @@ export default function Home() {
                 </button>
               </div>
             </div>
+
+            {/* Next to the export buttons, because this is where slates are
+                exported from. It also governs the Priority waitlist and
+                Long-waiters exports. */}
+            <label
+              id="identifiers-setting"
+              className="mt-4 flex items-start gap-2 rounded-xl border border-sand-200 bg-white/70 px-4 py-3 text-xs text-sand-700"
+            >
+              <input
+                type="checkbox"
+                checked={includeIdentifiersInExports}
+                onChange={(event) =>
+                  setIncludeIdentifiersInExports(event.target.checked)
+                }
+                className="mt-0.5"
+              />
+              <span>
+                <span className="font-semibold text-sand-900">
+                  Include patient identifiers in exports
+                </span>
+                <span className="block text-sand-600">
+                  Off (recommended): slate PDFs and lists carry only the opaque
+                  case code, and the confidential name key maps each code to the
+                  patient&apos;s name and PHN. On: they show the name and PHN
+                  too. The screen always shows names either way.
+                </span>
+                {includeIdentifiersInExports && (
+                  <span
+                    role="note"
+                    className="mt-1 block font-semibold text-rose-700"
+                  >
+                    {NAMED_EXPORT_WARNING}
+                  </span>
+                )}
+              </span>
+            </label>
 
             {planningWarnings.length > 0 && (
               <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-800">
@@ -4897,7 +4960,7 @@ export default function Home() {
                               type="button"
                               onClick={() => downloadMappingCsv(slateIndex)}
                               aria-label="Export name key (confidential)"
-                              title="Confidential: opaque case code → patient name, for re-identifying the deidentified slate/CSV exports"
+                              title="Confidential: opaque case code → patient name and PHN, for re-identifying the deidentified slate exports"
                               className="rounded-lg border border-slateBlue-200 bg-white px-3 py-1 text-xs font-semibold text-slateBlue-700"
                             >
                               Name key
@@ -5347,6 +5410,7 @@ export default function Home() {
                 >
                   Export priority CSV
                 </button>
+                {identifiersNote}
               </div>
             </div>
 
@@ -5503,6 +5567,7 @@ export default function Home() {
               >
                 Export long-waiters CSV
               </button>
+              {identifiersNote}
             </div>
           </div>
 
@@ -5565,7 +5630,7 @@ export default function Home() {
             Nothing you upload leaves this computer. There is no account and no
             server: the waitlist is read in your browser, held only while this
             tab is open, and exports use an opaque case code (e.g. C-001)
-            unless you opt to include names.
+            unless you opt to include patient identifiers.
           </p>
           <a
             href="/guide"

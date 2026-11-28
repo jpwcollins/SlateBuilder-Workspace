@@ -80,6 +80,16 @@ describe("procedural sedation (PS) rows", () => {
     expect(ps.detail).toMatch(/^Row 3 is on the procedural sedation waitlist/);
   });
 
+  it("are not repeated in the parsing warnings, which keep rows that failed", () => {
+    const parsed = load([
+      row(),
+      row({ REQUEST_QUEUE: "SN - BCW Surgery Waitlist - PS" }),
+      row({ PAT_NAME1: "LEE, KIM", TARGET_TIME: "someday" }),
+    ]);
+    expect(parsed.warnings.some((w) => /procedural sedation/.test(w))).toBe(false);
+    expect(parsed.warnings.some((w) => /Row 4: target time 'someday' not recognised/.test(w))).toBe(true);
+  });
+
   it("recognises the queue only by its PS ending or name", () => {
     expect(isProceduralSedationQueue("SN - BCW Surgery Waitlist - PS")).toBe(true);
     expect(isProceduralSedationQueue("Procedural Sedation")).toBe(true);

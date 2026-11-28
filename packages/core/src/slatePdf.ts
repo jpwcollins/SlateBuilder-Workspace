@@ -14,8 +14,8 @@ export type SlatePdfCase = {
   tatAfter: boolean; // a 30-min turnaround follows this case
   benchmarkWeeks: number;
   overdueDays: number; // days past target, 0 if not overdue
-  primary: string; // name (or opaque code when names are hidden)
-  secondary?: string; // opaque code shown under the name when names are included
+  primary: string; // name (or opaque code when identifiers are left out)
+  secondary?: string; // PHN and opaque code, under the name, when identifiers are included
   procedure: string;
   flags: string[]; // active clinical flag labels
   inpatient: boolean;
@@ -71,6 +71,7 @@ const RED: RGB = [178, 34, 52];
 const WHITE: RGB = [255, 255, 255];
 const GREEN: RGB = [22, 128, 84];
 const BLUE: RGB = [36, 104, 168];
+const VIOLET: RGB = [109, 40, 217];
 
 type RGB = [number, number, number];
 
@@ -112,6 +113,7 @@ function renderSlatePage(doc: jsPDF, opts: SlatePdfOptions): void {
 function bookingOrderColor(status: BookingOrderStatus): RGB {
   if (status === "fifo") return GREEN;
   if (status === "unexplained") return RED;
+  if (status === "optimization") return VIOLET;
   return BLUE;
 }
 

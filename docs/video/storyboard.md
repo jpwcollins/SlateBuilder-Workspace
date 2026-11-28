@@ -118,7 +118,7 @@ Timings are targets. The final cut follows the voiceover.
 
 | Shot | On screen | Capture | Zoom / motion |
 |---|---|---|---|
-| S06a | The four booking-order marks on the cards: FIFO, Optimization, Clinical, No reason. | PW | Zoom across the legend |
+| S06a | The four booking-order marks on the cards: FIFO, Utilization, Clinical, No reason. | PW | Zoom across the legend |
 | S06b | Drag Chloe Bergstrom (within target) from the Priority Waitlist panel onto Slate 2. The reason prompt appears; choose "Clinical urgency". Her card shows the Clinical mark. | PW | Zoom on the prompt, then her card |
 | S06c | Click "Remove from suggested slates" on an over-target patient on Slate 2. Skip the reason prompt. A red panel appears at the top of the tab, "1 patient was moved by hand with no reason recorded", and Slate 2 shows "1 higher-ranked patient held back, no reason recorded". | PW | Zoom on the red panel, then the slate line |
 | S06d | Choose "Patient deferred or declined the date" in the red panel. The panel clears. | PW | Zoom on the panel |

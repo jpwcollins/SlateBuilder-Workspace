@@ -41,7 +41,7 @@ export type BookingOrderStatus = "fifo" | "clinical" | "optimization" | "unexpla
 export const BOOKING_ORDER_TEXT: Record<BookingOrderStatus, { label: string; short: string }> = {
   fifo: { label: "FIFO order", short: "FIFO" },
   clinical: { label: "Out of order: clinical exception", short: "Clinical" },
-  optimization: { label: "Out of order: slate optimization", short: "Optimization" },
+  optimization: { label: "Out of order: OR utilization", short: "Utilization" },
   unexplained: { label: "Out of order: no reason recorded", short: "No reason" },
 };
 

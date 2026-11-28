@@ -7,7 +7,7 @@ import { runTake, BASE_URL } from "./lib.mjs";
 await runTake("s03-load", async (take) => {
   const { page } = take;
   await page.goto(BASE_URL);
-  await page.getByText("Load this week's waitlist", { exact: true }).waitFor();
+  await page.getByText("Load the waitlist and your notes", { exact: true }).waitFor();
   await take.record();
 
   // "...choose the file the hospital sent" comes about 2.6 s into the line.

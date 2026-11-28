@@ -33,7 +33,7 @@ await runTake("s06-booking-order", async (take) => {
 
   await take.beat("S06a", async () => {
     await take.scrollTo(page.getByText("Booking order", { exact: true }), { block: "start" });
-    for (const mark of ["FIFO", "Optimization", "Clinical", "No reason"]) {
+    for (const mark of ["FIFO", "Utilization", "Clinical", "No reason"]) {
       await take.pointAt(page.getByText(mark, { exact: true }).first(), { ms: 450 });
       await take.sleep(300);
     }

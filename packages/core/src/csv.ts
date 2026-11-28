@@ -262,10 +262,16 @@ export function parseCsv(text: string): ParseResult {
     warnings.push("No source_key or case_num column found; generated row-based keys.");
   }
 
-  warnings.push(...describeSkippedRows(skipped));
+  // PS and Procedure Not Performed rows are left out on purpose, and the
+  // import check after loading already names them (see importCheck.ts);
+  // listing them here as well would repeat it. Only rows that failed to load
+  // for another reason are warnings.
+  warnings.push(...describeSkippedRows(skipped.filter((row) => !LEFT_OUT_ON_PURPOSE.has(row.reason))));
 
   return { cases, warnings, rowsRead, skipped };
 }
+
+const LEFT_OUT_ON_PURPOSE = new Set<SkipReason>(["procedural-sedation", "procedure-not-performed"]);
 
 /** How many individual skipped rows to name before summarizing the rest. */
 const MAX_ROW_WARNINGS = 8;

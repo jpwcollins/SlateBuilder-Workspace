@@ -25,7 +25,7 @@ import { useState } from "react";
 const STATUS_CLASSES: Record<BookingOrderStatus, string> = {
   fifo: "bg-emerald-100 text-emerald-800",
   clinical: "bg-sky-100 text-sky-800",
-  optimization: "bg-sky-100 text-sky-800",
+  optimization: "bg-violet-100 text-violet-800",
   unexplained: "bg-rose-100 text-rose-700",
 };
 
@@ -126,7 +126,7 @@ export function BookingOrderLegend({ omit = [] }: { omit?: BookingOrderStatus[] 
   );
 }
 
-/** Compact per-slate tally, e.g. "5 FIFO · 1 Optimization · 1 No reason". */
+/** Compact per-slate tally, e.g. "5 FIFO · 1 Utilization · 1 No reason". */
 export function BookingOrderTally({ counts }: { counts: Record<BookingOrderStatus, number> }) {
   const parts = [...BOOKING_ORDER_STATUSES]
     .reverse()
