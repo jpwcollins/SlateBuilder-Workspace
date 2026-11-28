@@ -488,7 +488,7 @@ export default function Guide() {
         </p>
         <p>
           Reasons are saved with your other notes and follow the patient from
-          week to week. Which slate a patient was dragged onto is not saved: a
+          one session to the next. Which slate a patient was dragged onto is not saved: a
           fresh upload rebuilds the suggested slates from scratch.{" "}
           <span className="font-semibold">Optimize Utilization</span> leaves
           hand-placed patients where they are.
@@ -555,7 +555,7 @@ export default function Guide() {
           server. Closing the tab clears it.
         </p>
         <p>
-          What is worth keeping from week to week is not the list (the hospital
+          What is worth keeping between sessions is not the list (the hospital
           sends a fresh one every time) but{" "}
           <span className="font-semibold">your notes on it</span>: who is away
           until when, which cases you have given a longer slot, the clinical
